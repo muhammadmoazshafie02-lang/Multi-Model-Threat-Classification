@@ -1,0 +1,4102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Vault Gateway • 3D AI Model Training Center & Data Centers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --obsidian: #05030b;
+    --cyan: #22d3ee;
+    --pink: #ec4899;
+    --purple: #a855f7;
+    --violet: #7c3aed;
+    --emerald: #34d399;
+    --card: rgba(8, 5, 18, 0.92);
+    --bd: rgba(168, 85, 247, 0.45);
+    --fg: #f8fafc;
+    --ff: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    --disp: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--obsidian); color: var(--fg); font-family: var(--ff);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  #c {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    display: block; z-index: 1;
+    image-rendering: -webkit-optimize-contrast;
+  }
+
+  .grad-cyber {
+    background: linear-gradient(110deg, #ffffff 0%, #22d3ee 32%, #a855f7 66%, #ec4899 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  /* Stage 1: Vault Gate HUD */
+  #gate {
+    position: fixed; inset: 0; z-index: 30;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    padding: 0 20px 6vh; text-align: center;
+    background: radial-gradient(ellipse at 50% 48%, transparent 34%, rgba(5, 3, 11, 0.72) 100%);
+    transition: opacity 0.7s ease; pointer-events: none;
+  }
+  #gate > * { pointer-events: auto; }
+  #gate h1 {
+    font-family: var(--disp); font-size: clamp(28px, 4.8vw, 52px);
+    font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    text-shadow: 0 0 24px rgba(168, 85, 247, 0.7), 0 0 40px rgba(34, 211, 238, 0.45);
+  }
+  #gate p { margin: 8px 0 12px; font-size: 13px; color: #e2e8f0; line-height: 1.55; max-width: 650px; }
+  .stat { font: 700 11px var(--mono); letter-spacing: 0.28em; color: var(--cyan); margin-bottom: 14px; min-height: 16px; }
+  .btn-cyber {
+    font: 700 13px var(--mono); letter-spacing: 0.16em;
+    padding: 14px 38px; border-radius: 999px;
+    border: 1px solid rgba(244, 114, 182, 0.85);
+    background: linear-gradient(110deg, #ec4899 0%, #7c3aed 50%, #06b6d4 100%);
+    color: #ffffff; cursor: pointer;
+    box-shadow: 0 0 36px rgba(236, 72, 153, 0.55), 0 0 28px rgba(34, 211, 238, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-cyber:hover { transform: translateY(-2px) scale(1.03); }
+
+  /* Stage 2: Intro Card */
+  #intro {
+    position: fixed; inset: 0; z-index: 25;
+    display: none; align-items: center; justify-content: center; padding: 20px;
+    background: rgba(5, 3, 11, 0.72); opacity: 0; transition: opacity 0.55s ease;
+    backdrop-filter: blur(6px);
+  }
+  #intro.show { opacity: 1; }
+  .intro-card {
+    max-width: 780px; width: 100%;
+    background: linear-gradient(155deg, rgba(16, 10, 34, 0.96) 0%, rgba(8, 5, 18, 0.98) 100%);
+    border: 1px solid rgba(34, 211, 238, 0.45); border-radius: 24px; padding: 36px 30px; text-align: center;
+    box-shadow: 0 30px 80px -20px #000, 0 0 60px -18px rgba(168, 85, 247, 0.45);
+  }
+  .intro-kicker { font: 700 11px var(--mono); letter-spacing: 0.26em; color: var(--cyan); }
+  .intro-card h2 { font-family: var(--disp); font-size: clamp(30px, 5vw, 52px); font-weight: 700; margin: 10px 0 6px; line-height: 1.05; }
+  .intro-sub { font: 600 12px var(--mono); letter-spacing: 0.2em; color: #f472b6; text-transform: uppercase; }
+  .intro-div { height: 1px; width: 70%; margin: 22px auto; background: linear-gradient(90deg, transparent, rgba(34,211,238,0.7), transparent); }
+  .credit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; text-align: left; margin-bottom: 26px; }
+  .credit-box { background: rgba(255,255,255,0.04); border: 1px solid rgba(168,85,247,0.35); border-radius: 14px; padding: 14px; }
+  .credit-box .lbl { font: 700 10px var(--mono); letter-spacing: 0.18em; color: var(--cyan); text-transform: uppercase; }
+  .credit-box .val { font-size: 14px; font-weight: 700; color: #fff; margin-top: 6px; }
+  .credit-box .sub { font: 500 11px var(--mono); color: #cbd5e1; margin-top: 2px; }
+
+  /* Stage 3: 3D HUD */
+  #hud { position: fixed; inset: 0; z-index: 15; display: none; pointer-events: none; }
+  #hud > * { pointer-events: auto; }
+
+  nav {
+    position: absolute; top: 12px; left: 12px; right: 12px;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    padding: 8px 12px; background: var(--card); border: 1px solid var(--bd); border-radius: 12px;
+    backdrop-filter: blur(10px);
+  }
+  nav .brand { font: 700 12px var(--disp); letter-spacing: 0.14em; color: var(--cyan); margin-right: 8px; display: inline-flex; align-items: center; gap: 7px; }
+  nav .vg { background: linear-gradient(135deg, #22d3ee, #a855f7, #ec4899); color: #fff; font: 700 10px var(--mono); padding: 4px 7px; border-radius: 6px; }
+  nav .sp { flex: 1; }
+  nav button { font: 600 11.5px var(--ff); color: #e2e8f0; background: transparent; border: 1px solid transparent; padding: 6px 10px; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+  nav button:hover { border-color: rgba(34,211,238,0.5); background: rgba(34,211,238,0.1); }
+  nav button.on { background: linear-gradient(110deg, #22d3ee, #a855f7); color: #05030b; font-weight: 700; }
+  nav button.tour-btn { border-color: rgba(236,72,153,0.6); color: #fbcfe8; }
+  nav button.tour-btn.active { background: linear-gradient(110deg, #ec4899, #7c3aed); color: #fff; font-weight: 700; }
+
+  #gtaBanner {
+    position: absolute; left: 20px; bottom: 78px;
+    padding: 12px 18px; border-left: 4px solid #22d3ee;
+    background: linear-gradient(90deg, rgba(9,6,20,0.94), rgba(9,6,20,0.1));
+    opacity: 0; transform: translateX(-24px); transition: all 0.45s ease; pointer-events: none;
+  }
+  #gtaBanner.show { opacity: 1; transform: translateX(0); }
+  #gtaBanner .k { font: 700 10px var(--mono); letter-spacing: 0.24em; color: #f472b6; }
+  #gtaBanner .t { font: 700 22px var(--disp); color: #fff; letter-spacing: 0.06em; }
+
+  /* 10-Second Dwell Timer Banner */
+  .dwell-bar-wrap {
+    margin: 10px 0 12px; padding: 10px 12px; border-radius: 10px;
+    background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.35);
+  }
+  .dwell-top { display: flex; justify-content: space-between; align-items: center; font: 700 10.5px var(--mono); color: var(--cyan); margin-bottom: 6px; }
+  .dwell-track { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
+  .dwell-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899); border-radius: 99px; transition: width 0.25s linear; }
+  .dwell-actions { display: flex; gap: 6px; margin-top: 8px; }
+  .mini-btn {
+    font: 600 10px var(--mono); color: #e2e8f0; background: rgba(168,85,247,0.22);
+    border: 1px solid rgba(168,85,247,0.45); border-radius: 6px; padding: 4px 8px; cursor: pointer;
+  }
+  .mini-btn:hover { background: rgba(34,211,238,0.25); border-color: var(--cyan); }
+
+  /* Export / Download Buttons */
+  .export-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 8px; }
+  .exp-btn {
+    font: 700 10.5px var(--mono); letter-spacing: 0.06em;
+    padding: 9px 10px; border-radius: 9px; cursor: pointer; transition: 0.2s;
+    color: #f8fafc; background: rgba(168, 85, 247, 0.16);
+    border: 1px solid rgba(168, 85, 247, 0.5); text-align: center;
+  }
+  .exp-btn:hover { transform: translateY(-1px); border-color: var(--cyan); background: rgba(34, 211, 238, 0.22); }
+  .exp-btn.pdf { background: linear-gradient(110deg, rgba(236,72,153,0.3), rgba(124,58,237,0.35)); border-color: rgba(244,114,182,0.65); }
+  .exp-btn.docx { background: rgba(34,211,238,0.16); border-color: rgba(34,211,238,0.55); }
+  .exp-btn.txt { background: rgba(52,211,153,0.14); border-color: rgba(52,211,153,0.5); }
+  .exp-btn.csv { background: rgba(168,85,247,0.16); border-color: rgba(168,85,247,0.55); }
+  .exp-btn.md { background: rgba(251, 191, 36, 0.15); border-color: rgba(251, 191, 36, 0.55); grid-column: span 2; }
+
+  #panel {
+    position: absolute; top: 68px; right: 12px; bottom: 68px;
+    width: min(460px, calc(100vw - 24px));
+    background: var(--card); border: 1px solid var(--bd); border-radius: 16px; padding: 18px; overflow-y: auto;
+    box-shadow: 0 24px 60px -18px #000;
+    backdrop-filter: blur(10px);
+    display: none;
+  }
+  #panel.open { display: block; animation: slideIn 0.35s ease; }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+
+  .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .close-btn {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+    color: #fff; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-weight: 700;
+  }
+  .close-btn:hover { background: rgba(236,72,153,0.3); }
+
+  .r-badge { display: inline-block; font: 700 10px var(--mono); letter-spacing: 0.16em; padding: 4px 10px; border-radius: 999px; background: rgba(236,72,153,0.2); color: #f472b6; border: 1px solid rgba(236,72,153,0.5); margin-bottom: 8px; }
+  #panel h2 { font-family: var(--disp); font-size: 20px; font-weight: 700; color: #fff; }
+  #panel .sub { font-size: 12px; color: #cbd5e1; margin: 3px 0 12px; line-height: 1.5; }
+  #panel h3 { font: 700 10px var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--cyan); margin: 14px 0 8px; padding-bottom: 4px; border-bottom: 1px solid rgba(168,85,247,0.28); }
+  .work-box { background: rgba(5,3,11,0.8); border: 1px solid rgba(34,211,238,0.32); border-radius: 10px; padding: 11px 12px; font-size: 12px; line-height: 1.55; color: #e2e8f0; }
+  .sys-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 10px 0; }
+  .sys-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(168,85,247,0.3); border-radius: 10px; padding: 9px 7px; cursor: pointer; text-align: center; transition: 0.2s; }
+  .sys-card.on { border-color: var(--cyan); background: rgba(34,211,238,0.16); }
+  .sys-card b { display: block; font-size: 10.5px; color: #f8fafc; }
+  .sys-card .score { font: 700 15px var(--disp); margin-top: 2px; }
+  .sys-card span { font: 500 9.5px var(--mono); color: #94a3b8; }
+
+  .all-sys-btn {
+    width: 100%; margin-top: 2px; padding: 7px 10px; border-radius: 8px;
+    font: 700 10.5px var(--mono); letter-spacing: 0.08em; cursor: pointer;
+    color: #e2e8f0; background: rgba(255,255,255,0.04); border: 1px solid rgba(168,85,247,0.35);
+    transition: 0.2s;
+  }
+  .all-sys-btn.on { border-color: #34d399; background: rgba(52,211,153,0.16); color: #6ee7b7; }
+
+  table { width: 100%; border-collapse: collapse; font: 500 10.5px var(--mono); font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 3px; text-align: right; border-bottom: 1px solid rgba(168,85,247,0.2); }
+  th { color: #d8b4fe; font-size: 9.5px; text-transform: uppercase; }
+  th:first-child, td:first-child { text-align: left; font-family: var(--ff); }
+  tr.win td { color: var(--cyan); font-weight: 700; }
+
+  .bar-row { display: flex; align-items: center; gap: 8px; font-size: 11px; margin: 6px 0; }
+  .bar-row .lbl { width: 108px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #e2e8f0; }
+  .bar-track { flex: 1; height: 8px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .bar-val { width: 46px; text-align: right; font: 700 10.5px var(--mono); color: #fff; }
+
+  #bottom {
+    position: absolute; bottom: 12px; left: 12px; right: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 8px 14px; background: var(--card); border: 1px solid var(--bd); border-radius: 12px;
+    backdrop-filter: blur(10px);
+  }
+  .ctrl-btn { font: 600 11.5px var(--mono); color: #f8fafc; background: rgba(168,85,247,0.2); border: 1px solid rgba(168,85,247,0.5); padding: 7px 12px; border-radius: 8px; cursor: pointer; }
+  .ctrl-btn:hover { background: rgba(34,211,238,0.24); border-color: var(--cyan); }
+  #walkStatus { font: 600 11px var(--mono); color: var(--cyan); }
+  .ft { font-size: 10px; color: #94a3b8; margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(168,85,247,0.22); line-height: 1.5; }
+
+  #toast {
+    position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%) translateY(16px);
+    background: rgba(16, 185, 129, 0.92); color: #05030b; font: 700 11.5px var(--mono);
+    padding: 9px 18px; border-radius: 999px; z-index: 60; opacity: 0; pointer-events: none;
+    transition: all 0.3s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+
+  /* Farewell Speech Bubble & Goodbye Overlay */
+  #farewellBox {
+    position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+    width: min(680px, calc(100vw - 32px));
+    background: linear-gradient(155deg, rgba(16, 10, 34, 0.96) 0%, rgba(8, 5, 18, 0.98) 100%);
+    border: 1px solid rgba(34, 211, 238, 0.65); border-radius: 18px;
+    padding: 18px 22px; z-index: 40; display: none;
+    box-shadow: 0 20px 60px -15px #000, 0 0 40px -12px rgba(168, 85, 247, 0.55);
+    backdrop-filter: blur(10px);
+    animation: slideUp 0.4s ease;
+  }
+  @keyframes slideUp { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  #farewellBox .fw-speaker {
+    font: 700 11px var(--mono); letter-spacing: 0.2em; color: var(--cyan);
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  #farewellBox .fw-text {
+    font-size: 15px; font-weight: 600; color: #f8fafc; line-height: 1.55;
+  }
+  #farewellBox .fw-badge {
+    display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 999px;
+    font: 700 11px var(--mono); background: rgba(52, 211, 153, 0.18);
+    border: 1px solid rgba(52, 211, 153, 0.55); color: #6ee7b7;
+  }
+
+  #goodbyeOverlay {
+    position: fixed; inset: 0; z-index: 55;
+    display: none; align-items: center; justify-content: center; padding: 20px;
+    background: rgba(5, 3, 11, 0.84); opacity: 0; transition: opacity 0.7s ease;
+    backdrop-filter: blur(8px);
+  }
+  #goodbyeOverlay.show { opacity: 1; }
+  .goodbye-card {
+    max-width: 640px; width: 100%; text-align: center;
+    background: linear-gradient(155deg, rgba(16, 10, 34, 0.96) 0%, rgba(8, 5, 18, 0.98) 100%);
+    border: 1px solid rgba(236, 72, 153, 0.55); border-radius: 24px; padding: 40px 32px;
+    box-shadow: 0 30px 80px -20px #000, 0 0 60px -15px rgba(34, 211, 238, 0.45);
+  }
+  .goodbye-card h2 {
+    font-family: var(--disp); font-size: clamp(32px, 5vw, 50px); font-weight: 700; margin: 10px 0 8px;
+  }
+  .goodbye-card p { font-size: 14px; color: #cbd5e1; line-height: 1.65; margin-bottom: 20px; }
+  .score-pill {
+    display: inline-block; padding: 8px 20px; border-radius: 999px; margin-bottom: 24px;
+    font: 700 13px var(--mono); letter-spacing: 0.14em; color: #6ee7b7;
+    background: rgba(52, 211, 153, 0.15); border: 1px solid rgba(52, 211, 153, 0.55);
+  }
+
+  @media (max-width: 820px) {
+    #panel { top: auto; bottom: 68px; height: 48vh; width: calc(100vw - 24px); }
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<!-- STAGE 1: PURPLE NEON VAULT DOOR GATE -->
+<div id="gate">
+  <button class="btn-cyber" id="unlockBtn">UNLOCK VAULT DOOR</button>
+</div>
+
+<!-- STAGE 2: INTRO CARD -->
+<div id="intro">
+  <div class="intro-card">
+    <div class="intro-kicker">FAST NUCES · BSAI-3B · PROGRAMMING FOR AI</div>
+    <h2 class="grad-cyber">THE VAULT GATEWAY</h2>
+    <div class="intro-sub">AI-Based Cyber Threat Monitoring System</div>
+    <div class="intro-div"></div>
+    <div class="credit-grid">
+      <div class="credit-box">
+        <div class="lbl">Project Members</div>
+        <div class="val">Sahrish Batool</div><div class="sub">25F-0038</div>
+        <div class="val" style="margin-top:6px;">Muhammad Moaz Shafie</div><div class="sub">25F-0029</div>
+      </div>
+      <div class="credit-box">
+        <div class="lbl">Lab Instructor</div>
+        <div class="val">Riyan Athar</div><div class="sub">FAST NUCES</div>
+      </div>
+      <div class="credit-box">
+        <div class="lbl">Live Architecture</div>
+        <div class="val">3 Data Centers → 5 Rooms</div><div class="sub">60s Inspection • Export Reports</div>
+      </div>
+    </div>
+    <button class="btn-cyber" id="enterBuildingBtn">ENTER 3D TRAINING CENTER →</button>
+  </div>
+</div>
+
+<!-- STAGE 3: 3D HUD -->
+<div id="hud">
+  <nav id="nav">
+    <span class="brand"><span class="vg">VG</span> CYBER CENTER</span>
+    <button data-r="0" class="on">Lobby</button>
+    <button data-r="1">R1: LogReg</button>
+    <button data-r="2">R2: KNN</button>
+    <button data-r="3">R3: Tree</button>
+    <button data-r="4">R4: Forest</button>
+    <button data-r="5">R5: Bonus</button>
+    <span class="sp"></span>
+    <button id="dcViewBtn">3 Data Centers</button>
+    <button id="gateToggleBtn" class="tour-btn" title="Open or close the steel security gates & boom barriers">🚧 Close Gates</button>
+    <button id="cityViewBtn" class="tour-btn" title="Switch to organized city street view">🏙️ City View</button>
+    <button id="cityDroneBtn" class="tour-btn" title="High-altitude Drone View orbiting the entire aligned city">🚁 City Drone</button>
+    <button id="droneBtn" class="tour-btn" title="Toggle aerial Drone View of the Cyber Center">🎯 Center Drone</button>
+    <button id="dayNightBtn" class="tour-btn" title="Switch between Day (employees present) and Night (guards patrolling)">☀️ Day Mode</button>
+    <button id="tourBtn" class="tour-btn">▶ Auto Tour (60s)</button>
+    <button id="sfxBtn">🔊 SFX</button>
+    <button id="farewellBtn" class="tour-btn" title="Complete evaluation & trigger Riyan Athar's farewell sequence">🎓 Complete Evaluation</button>
+    <button id="relockBtn">↺ Vault</button>
+  </nav>
+
+  <div id="gtaBanner">
+    <div class="k" id="gtaKicker">ROOM 01</div>
+    <div class="t" id="gtaTitle">LOGISTIC REGRESSION</div>
+  </div>
+
+  <!-- HIDDEN AT START; OPENS ONLY INSIDE A ROOM -->
+  <aside id="panel"></aside>
+
+  <div id="bottom">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+      <button class="ctrl-btn" id="prevBtn">← Prev</button>
+      <button class="ctrl-btn" id="nextBtn">Next →</button>
+      <button class="ctrl-btn" id="zoomOutBtn" title="Zoom Out (X / -)">Zoom −</button>
+      <button class="ctrl-btn" id="zoomInBtn" title="Zoom In (Z / +)">Zoom +</button>
+    </div>
+    <span id="walkStatus">Follow-Cam Locked on Trainee</span>
+    <span style="font:500 10.5px var(--mono);color:#94a3b8;">WASD: Walk · Wheel/Z/X: Zoom · Arrows: Room</span>
+  </div>
+</div>
+
+<div id="farewellBox">
+  <div class="fw-speaker" id="fwSpeaker">RIYAN ATHAR</div>
+  <div class="fw-text" id="fwText"></div>
+  <div class="fw-badge" id="fwBadge" style="display:none;">★ SCORE: 20 / 20</div>
+</div>
+
+<div id="goodbyeOverlay">
+  <div class="goodbye-card">
+    <div class="intro-kicker">EVALUATION COMPLETE · THE VAULT GATEWAY</div>
+    <h2 class="grad-cyber">GOODBYE!</h2>
+    <div class="score-pill">FINAL SCORE: 20 / 20</div>
+    <p>Riyan Athar has completed the tour of all 3 Data Centers and 5 AI Training Rooms, appreciated <b>Sahrish Batool</b> &amp; <b>Muhammad Moaz Shafie</b>, and departed the Cyber Training Center.<br/><br/>Thank you for visiting. Allah Hafiz!</p>
+    <button class="btn-cyber" id="restartAfterByeBtn">↺ Return to Cyber Center</button>
+  </div>
+</div>
+
+<div id="toast">Report downloaded!</div>
+
+<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+window.addEventListener("error", function(e) {
+  const st = document.getElementById("gateStat");
+  if (st) st.textContent = "RECOVERY: " + (e.message || "Script error");
+});
+</script>
+<script>
+// ==================== VERBATIM 3-SYSTEM METRICS ====================
+const D = {
+  ph: {
+    name: "Web Phishing", short: "Phishing", color: "#22d3ee", hex: 0x22d3ee,
+    sub: "11,256 rows (2,252 test) | 81 features | Balanced",
+    rows: [
+      { m:"Gradient Boosting", te:0.9654, p:0.9674, r:0.9621, f:0.9647, fp:36, fn:42, g:0.0335 },
+      { m:"Random Forest", te:0.9600, p:0.9603, r:0.9585, f:0.9594, fp:44, fn:46, g:0.0400 },
+      { m:"SVC (RBF)", te:0.9543, p:0.9540, r:0.9531, f:0.9535, fp:51, fn:52, g:0.0163 },
+      { m:"LogReg (scaled)", te:0.9405, p:0.9396, r:0.9396, f:0.9396, fp:67, fn:67, g:0.0085 },
+      { m:"KNN (k=3)", te:0.9347, p:0.9504, r:0.9152, f:0.9325, fp:53, fn:94, g:0.0335 },
+      { m:"Decision Tree (full)", te:0.9329, p:0.9323, r:0.9315, f:0.9319, fp:75, fn:76, g:0.0671 },
+      { m:"KNN (k=15)", te:0.9290, p:0.9489, r:0.9044, f:0.9261, fp:54, fn:106, g:0.0072 },
+      { m:"Decision Tree (depth=5)", te:0.9179, p:0.9246, r:0.9071, f:0.9158, fp:82, fn:103, g:0.0218 },
+      { m:"LogReg (no scaling)", te:0.8126, p:0.8032, r:0.8206, f:0.8118, fp:223, fn:199, g:0.0101 }
+    ],
+    imp: [["google_index",0.1924],["page_rank",0.1107],["nb_hyperlinks",0.0877]]
+  },
+  ma: {
+    name: "Android Malware", short: "Malware", color: "#ec4899", hex: 0xec4899,
+    sub: "7,261 apps (1,453 test) | 215 features | 23.7% malware",
+    rows: [
+      { m:"Gradient Boosting", te:0.9787, p:0.9786, r:0.9302, f:0.9538, fp:7, fn:24, g:0.0181 },
+      { m:"Random Forest", te:0.9745, p:0.9812, r:0.9099, f:0.9442, fp:6, fn:31, g:0.0253 },
+      { m:"SVC (RBF)", te:0.9745, p:0.9842, r:0.9070, f:0.9440, fp:5, fn:32, g:0.0098 },
+      { m:"LogReg (scaled)", te:0.9697, p:0.9518, r:0.9186, f:0.9349, fp:16, fn:28, g:0.0100 },
+      { m:"LogReg (no scaling)", te:0.9663, p:0.9511, r:0.9041, f:0.9270, fp:16, fn:33, g:0.0101 },
+      { m:"KNN (k=3)", te:0.9663, p:0.9511, r:0.9041, f:0.9270, fp:16, fn:33, g:0.0156 },
+      { m:"KNN (k=15)", te:0.9560, p:0.9545, r:0.8547, f:0.9018, fp:14, fn:50, g:0.0032 },
+      { m:"Decision Tree (full)", te:0.9422, p:0.8693, r:0.8895, f:0.8793, fp:46, fn:38, g:0.0576 },
+      { m:"Decision Tree (depth=5)", te:0.9085, p:0.7631, r:0.8895, f:0.8215, fp:95, fn:38, g:0.0123 }
+    ],
+    imp: [["android.os.Binder",0.0422],["getDeviceId",0.0402],["SEND_SMS",0.0378]]
+  },
+  ids: {
+    name: "IDS2018 Intrusion", short: "IDS2018", color: "#a855f7", hex: 0xa855f7,
+    sub: "150,000 flows (30,000 test) | 13.9% malicious | FTP/SSH",
+    rows: [
+      { m:"Gradient Boosting", te:1.0000, p:1.0000, r:1.0000, f:1.0000, fp:0, fn:0, g:0.0000 },
+      { m:"Random Forest", te:1.0000, p:1.0000, r:0.9998, f:0.9999, fp:0, fn:1, g:0.0000 },
+      { m:"LogReg (scaled)", te:0.9999, p:0.9998, r:0.9998, f:0.9998, fp:1, fn:1, g:-0.0002 },
+      { m:"Decision Tree (depth=5)", te:0.9999, p:0.9998, r:0.9998, f:0.9998, fp:1, fn:1, g:0.0001 },
+      { m:"Decision Tree (full)", te:0.9999, p:0.9998, r:0.9998, f:0.9998, fp:1, fn:1, g:0.0001 },
+      { m:"KNN (k=3)", te:0.9999, p:0.9998, r:0.9995, f:0.9996, fp:1, fn:2, g:0.0001 },
+      { m:"KNN (k=15)", te:0.9999, p:1.0000, r:0.9990, f:0.9995, fp:0, fn:4, g:-0.0001 },
+      { m:"LogReg (no scaling)", te:0.9993, p:0.9993, r:0.9955, f:0.9974, fp:3, fn:19, g:-0.0001 }
+    ],
+    imp: [["Fwd Header Len",0.1325],["Dst Port",0.1265],["Fwd Act Data Pkts",0.1067]]
+  }
+};
+
+const ROOMS = [
+  { id:0, badge:"LOBBY HALL", title:"Training Building Lobby", sub:"3 Data Centers feeding live data into 5 ML Training Rooms.", work:"", models:[], x:0, z:16.5, rotY:0, color:0x22d3ee },
+  { id:1, badge:"ROOM 01 • TASK 1", title:"Logistic Regression", sub:"Linear baseline — scaled vs unscaled", work:"Receives data streams from all 3 Data Centers. Without <b>StandardScaler</b>, Phishing accuracy drops from <b>0.9405 → 0.8126</b> and IDS2018 misses 19 attacks.", models:["LogReg (scaled)","LogReg (no scaling)"], x:-28, z:3.0, rotY:0.40, color:0xec4899 },
+  { id:2, badge:"ROOM 02 • TASK 2", title:"K-Nearest Neighbors", sub:"Distance-based — k=3 vs k=15", work:"Receives feature vectors from all 3 Data Centers. <b>k=3</b> keeps sharper local recall on Malware (<b>0.9041 vs 0.8547</b>), while <b>k=15</b> lowers overfitting gap.", models:["KNN (k=3)","KNN (k=15)"], x:-16.5, z:-16.5, rotY:0.20, color:0xa855f7 },
+  { id:3, badge:"ROOM 03 • TASK 3", title:"Decision Tree", sub:"Rule/tree-based — depth & overfitting", work:"Splits incoming data recursively. Full-depth trees overfit (gap <b>0.0671</b> on Phishing, <b>0.0576</b> on Malware). Capping <b>depth=5</b> controls overfitting.", models:["Decision Tree (full)","Decision Tree (depth=5)"], x:0, z:-23.5, rotY:0, color:0x22d3ee },
+  { id:4, badge:"ROOM 04 • TASK 4", title:"Random Forest", sub:"Ensemble bagging vs single Decision Tree", work:"Bagging averages hundreds of trees fed by the 3 Data Centers. On Malware, false positives drop from <b>46</b> (single tree) to just <b>6</b>.", models:["Random Forest","Decision Tree (full)"], x:16.5, z:-16.5, rotY:-0.20, color:0xf472b6 },
+  { id:5, badge:"ROOM 05 • BONUS", title:"Gradient Boosting & SVC", sub:"#1 performers across all 3 systems", work:"<b>Gradient Boosting</b> wins F1 on all 3 systems (0.9647 / 0.9538 / 1.0000). <b>SVC (RBF)</b> maximizes class margins on Phishing & Malware.", models:["Gradient Boosting","SVC (RBF)"], x:28, z:3.0, rotY:-0.40, color:0x34d399 }
+];
+
+// ==================== TOAST HELPER ====================
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+// ==================== WEB AUDIO SFX ====================
+let soundOn = true;
+function playVaultSFX() {
+  if (!soundOn) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = ctx.currentTime;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(140, now); o.frequency.exponentialRampToValueAtTime(760, now + 0.65);
+    g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.11, now + 0.12); g.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+    o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.92);
+  } catch (e) {}
+}
+function playClickSFX() {
+  if (!soundOn) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = ctx.currentTime;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "triangle"; o.frequency.setValueAtTime(540, now); o.frequency.exponentialRampToValueAtTime(860, now + 0.08);
+    g.gain.setValueAtTime(0.05, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+    o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.13);
+  } catch (e) {}
+}
+
+// ==================== VOICE NARRATION (WEB SPEECH API + GENDER VOICES) ====================
+let cachedVoices = [];
+function loadVoices() {
+  try {
+    if ('speechSynthesis' in window) {
+      cachedVoices = window.speechSynthesis.getVoices() || [];
+    }
+  } catch (e) {}
+}
+loadVoices();
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function pickVoice(gender) {
+  loadVoices();
+  const list = cachedVoices.length ? cachedVoices : [];
+  if (!list.length) return null;
+  const femaleHints = ['zira', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'aria', 'jenny', 'female', 'google uk english female', 'google us english'];
+  const maleHints = ['david', 'mark', 'daniel', 'alex', 'fred', 'arthur', 'guy', 'ryan', 'male', 'google uk english male'];
+  const hints = gender === 'female' ? femaleHints : maleHints;
+  const eng = list.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+  const pool = eng.length ? eng : list;
+  for (const h of hints) {
+    const found = pool.find(v => (v.name || '').toLowerCase().includes(h));
+    if (found) return found;
+  }
+  return pool[0] || null;
+}
+
+function stopNarration() {
+  clearPostSpeechStay();
+  speechDoneForRoom = true;
+  try {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  } catch (e) {}
+}
+
+function speakText(text, gender = 'male', rate = 0.94, pitch = 1.0, onEnd = null) {
+  stopNarration();
+  if (!soundOn || !('speechSynthesis' in window)) {
+    if (onEnd) onEnd();
+    return;
+  }
+  try {
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    const v = pickVoice(gender);
+    if (v) utter.voice = v;
+    utter.rate = rate;
+    utter.pitch = gender === 'female' ? Math.max(1.18, pitch + 0.2) : Math.min(0.95, pitch - 0.05);
+    if (onEnd) utter.onend = onEnd;
+    window.speechSynthesis.speak(utter);
+  } catch (e) {
+    if (onEnd) onEnd();
+  }
+}
+
+function buildDetailedRoomSpeech(roomIdx) {
+  const r = ROOMS[roomIdx];
+  const cleanWork = stripHtml(r.work).replace(/→/g, ' to ');
+  const modelNames = r.models.join(' and ');
+  const phRow = D.ph.rows.find(x => x.m === r.models[0]) || D.ph.rows[0];
+  const maRow = D.ma.rows.find(x => x.m === r.models[0]) || D.ma.rows[0];
+  const idsRow = D.ids.rows.find(x => x.m === r.models[0]) || D.ids.rows[0];
+  return `${r.badge.replace(/•/g, ',')}, ${r.title}. Purpose: ${r.sub}. Models in this room: ${modelNames}. ${cleanWork} F1 scores: Phishing ${(phRow.f * 100).toFixed(2)} percent, Malware ${(maRow.f * 100).toFixed(2)} percent, IDS2018 ${(idsRow.f * 100).toFixed(2)} percent. Top feature in Phishing is ${D.ph.imp[0][0]}, and in Malware is ${D.ma.imp[0][0]}.`;
+}
+
+function speakRoom(roomIdx) {
+  if (roomIdx === 0) { stopNarration(); return; }
+  const r = ROOMS[roomIdx];
+  if (!r) return;
+  speechDoneForRoom = false;
+  clearPostSpeechStay();
+  const text = buildDetailedRoomSpeech(roomIdx);
+  const doneHandler = () => {
+    speechDoneForRoom = true;
+    if (autoTourActive && currentRoom === roomIdx && !dwellPaused) {
+      if (dwellTimer) { clearInterval(dwellTimer); dwellTimer = null; }
+      dwellActive = false;
+      schedulePostSpeechNextRoom();
+    }
+  };
+  if (!soundOn || !('speechSynthesis' in window)) {
+    doneHandler();
+    return;
+  }
+  speakText(text, 'male', 1.05, 0.96, doneHandler);
+}
+
+function speakFarewellSequence() {
+  const sirMsg = "Good work both of you. You both worked hard on this project, and congratulations, you got the highest, absolutely 20 out of 20. Well done, and do this type of work in the future. Allah Hafiz.";
+  const sahrishMsg = "Thank you so much, Sir Riyan Athar. Allah Hafiz.";
+  const moazMsg = "Thank you, Sir. We truly appreciate your guidance. Allah Hafiz.";
+
+  speakText(sirMsg, 'male', 0.92, 0.92, () => {
+    if (farewellPhase !== 'riyan_speak' && farewellPhase !== 'team_reply') return;
+    farewellPhase = 'team_reply';
+    farewellTimer = 0;
+    document.getElementById("fwSpeaker").textContent = "SAHRISH BATOOL (25F-0038)";
+    document.getElementById("fwText").textContent = "“Thank you so much, Sir Riyan Athar. Allah Hafiz.”";
+    document.getElementById("fwBadge").style.display = "none";
+    document.getElementById("walkStatus").textContent = "Sahrish Batool thanking Sir Riyan Athar...";
+
+    speakText(sahrishMsg, 'female', 0.96, 1.24, () => {
+      if (farewellPhase !== 'team_reply') return;
+      document.getElementById("fwSpeaker").textContent = "MUHAMMAD MOAZ SHAFIE (25F-0029)";
+      document.getElementById("fwText").textContent = "“Thank you, Sir. We truly appreciate your guidance. Allah Hafiz.”";
+      document.getElementById("walkStatus").textContent = "Muhammad Moaz Shafie thanking Sir Riyan Athar...";
+
+      speakText(moazMsg, 'male', 0.95, 0.98);
+    });
+  });
+}
+
+// ==================== EXPORT / PRINT / DOWNLOAD ENGINE ====================
+function stripHtml(s) {
+  const div = document.createElement("div");
+  div.innerHTML = s;
+  return div.textContent || div.innerText || "";
+}
+
+function getExportData() {
+  const r = ROOMS[currentRoom];
+  const keysToExport = activeSys === "all" ? ["ph", "ma", "ids"] : [activeSys];
+  const sections = keysToExport.map(k => {
+    const sys = D[k];
+    const rows = sys.rows.filter(row => r.models.includes(row.m));
+    return { key: k, name: sys.name, sub: sys.sub, imp: sys.imp, rows };
+  });
+  const ts = new Date().toLocaleString();
+  const slug = `Room0${r.id}_${r.title.replace(/[^a-zA-Z0-9]+/g, "_")}_${activeSys.toUpperCase()}`;
+  return { r, sections, ts, slug };
+}
+
+function triggerDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 150);
+  showToast(`Downloaded ${filename}`);
+}
+
+function exportTXT() {
+  playClickSFX();
+  const { r, sections, ts, slug } = getExportData();
+  let txt = `================================================================\n`;
+  txt += `THE VAULT GATEWAY — AI MODEL TRAINING CENTER REPORT\n`;
+  txt += `FAST NUCES | BSAI-3B | Programming for AI\n`;
+  txt += `Members: Sahrish Batool (25F-0038) & Muhammad Moaz Shafie (25F-0029)\n`;
+  txt += `Supervisor: Riyan Athar\n`;
+  txt += `Generated: ${ts}\n`;
+  txt += `================================================================\n\n`;
+  txt += `${r.badge}: ${r.title}\n`;
+  txt += `Overview: ${r.sub}\n`;
+  txt += `Key Finding: ${stripHtml(r.work)}\n\n`;
+
+  sections.forEach(sec => {
+    txt += `----------------------------------------------------------------\n`;
+    txt += `DATASET: ${sec.name.toUpperCase()} (${sec.sub})\n`;
+    txt += `----------------------------------------------------------------\n`;
+    txt += `${"Model".padEnd(26)} ${"Acc".padEnd(8)} ${"Prec".padEnd(8)} ${"Rec".padEnd(8)} ${"F1".padEnd(8)} ${"FP".padEnd(5)} ${"FN".padEnd(5)}\n`;
+    sec.rows.forEach(row => {
+      txt += `${row.m.padEnd(26)} ${row.te.toFixed(4).padEnd(8)} ${row.p.toFixed(4).padEnd(8)} ${row.r.toFixed(4).padEnd(8)} ${row.f.toFixed(4).padEnd(8)} ${String(row.fp).padEnd(5)} ${String(row.fn).padEnd(5)}\n`;
+    });
+    txt += `\nTop Features: ${sec.imp.map(x => `${x[0]} (${x[1]})`).join(", ")}\n\n`;
+  });
+
+  triggerDownload(new Blob([txt], { type: "text/plain;charset=utf-8" }), `${slug}.txt`);
+}
+
+function exportCSV() {
+  playClickSFX();
+  const { r, sections, slug } = getExportData();
+  let csv = "Dataset,Room,Model,Accuracy,Precision,Recall,F1_Score,False_Positives,False_Negatives,Overfit_Gap\n";
+  sections.forEach(sec => {
+    sec.rows.forEach(row => {
+      csv += `"${sec.name}","${r.title}","${row.m}",${row.te.toFixed(4)},${row.p.toFixed(4)},${row.r.toFixed(4)},${row.f.toFixed(4)},${row.fp},${row.fn},${row.g.toFixed(4)}\n`;
+    });
+  });
+  triggerDownload(new Blob([csv], { type: "text/csv;charset=utf-8" }), `${slug}.csv`);
+}
+
+function exportMD() {
+  playClickSFX();
+  const { r, sections, ts, slug } = getExportData();
+  let md = `# THE VAULT GATEWAY — ${r.badge}: ${r.title}\n\n`;
+  md += `**FAST NUCES | BSAI-3B | Programming for AI**  \n`;
+  md += `**Members:** Sahrish Batool (25F-0038) & Muhammad Moaz Shafie (25F-0029)  \n`;
+  md += `**Supervisor:** Riyan Athar  \n`;
+  md += `**Generated:** ${ts}\n\n`;
+  md += `> **Overview:** ${r.sub}  \n`;
+  md += `> **Key Finding:** ${stripHtml(r.work)}\n\n`;
+
+  sections.forEach(sec => {
+    md += `## Dataset: ${sec.name}\n`;
+    md += `*${sec.sub}*\n\n`;
+    md += `| Model | Accuracy | Precision | Recall | F1 Score | FP | FN | Overfit Gap |\n`;
+    md += `| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n`;
+    sec.rows.forEach(row => {
+      md += `| **${row.m}** | ${row.te.toFixed(4)} | ${row.p.toFixed(4)} | ${row.r.toFixed(4)} | ${row.f.toFixed(4)} | ${row.fp} | ${row.fn} | ${row.g.toFixed(4)} |\n`;
+    });
+    md += `\n**Top Features:** ${sec.imp.map(x => `\`${x[0]}\` (${x[1]})`).join(", ")}\n\n`;
+  });
+
+  md += `---\n*Generated directly from The Vault Gateway 3D AI Model Training Center.*\n`;
+  triggerDownload(new Blob([md], { type: "text/markdown;charset=utf-8" }), `${slug}.md`);
+}
+
+function buildReportHTML(r, sections, ts) {
+  return `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>${r.badge} - ${r.title} Report</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; padding: 28px 36px; line-height: 1.5; }
+  .hdr { border-bottom: 3px solid #7c3aed; padding-bottom: 12px; margin-bottom: 18px; }
+  .hdr h1 { margin: 0; font-size: 22px; color: #0f172a; }
+  .hdr .meta { font-size: 12px; color: #475569; margin-top: 4px; }
+  .box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #06b6d4; padding: 12px 14px; border-radius: 6px; margin-bottom: 18px; font-size: 13px; }
+  h2 { font-size: 16px; color: #6d28d9; margin: 20px 0 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+  .sub { font-size: 12px; color: #64748b; margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 12.5px; }
+  th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: right; }
+  th { background: #1e1b4b; color: #ffffff; text-transform: uppercase; font-size: 11px; }
+  th:first-child, td:first-child { text-align: left; }
+  tr.win td { background: #ecfeff; font-weight: 700; color: #0e7490; }
+  .ft { margin-top: 28px; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+  @media print { body { padding: 10px; } }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>THE VAULT GATEWAY — ${r.badge}: ${r.title}</h1>
+    <div class="meta">FAST NUCES · BSAI-3B · Programming for AI | Members: Sahrish Batool (25F-0038) &amp; Muhammad Moaz Shafie (25F-0029) | Supervisor: Riyan Athar</div>
+    <div class="meta">Report Generated: ${ts}</div>
+  </div>
+  <div class="box">
+    <b>Overview:</b> ${r.sub}<br/>
+    <b>Key Finding:</b> ${r.work}
+  </div>
+  ${sections.map(sec => `
+    <h2>Dataset: ${sec.name}</h2>
+    <div class="sub">${sec.sub}</div>
+    <table>
+      <tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1 Score</th><th>FP</th><th>FN</th></tr>
+      ${sec.rows.map((row, i) => `
+        <tr class="${i === 0 ? "win" : ""}">
+          <td>${row.m}</td>
+          <td>${row.te.toFixed(4)}</td>
+          <td>${row.p.toFixed(4)}</td>
+          <td>${row.r.toFixed(4)}</td>
+          <td>${row.f.toFixed(4)}</td>
+          <td>${row.fp}</td>
+          <td>${row.fn}</td>
+        </tr>`).join("")}
+    </table>
+    <div class="sub"><b>Top Features:</b> ${sec.imp.map(x => `${x[0]} (${x[1]})`).join(" • ")}</div>
+  `).join("")}
+  <div class="ft">Generated directly from The Vault Gateway 3D AI Model Training Center.</div>
+</body>
+</html>`;
+}
+
+async function exportDOCX() {
+  playClickSFX();
+  const { r, sections, ts, slug } = getExportData();
+  const lib = window.docx;
+  if (!lib) {
+    showToast("DOCX library still loading — please try again.");
+    return;
+  }
+  const {
+    Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
+    WidthType, HeadingLevel, AlignmentType, ShadingType, BorderStyle
+  } = lib;
+
+  const cellBorder = {
+    top: { style: BorderStyle.SINGLE, size: 4, color: "CBD5E1" },
+    bottom: { style: BorderStyle.SINGLE, size: 4, color: "CBD5E1" },
+    left: { style: BorderStyle.SINGLE, size: 4, color: "CBD5E1" },
+    right: { style: BorderStyle.SINGLE, size: 4, color: "CBD5E1" }
+  };
+
+  const makeHeaderCell = (text, align = AlignmentType.RIGHT) => new TableCell({
+    shading: { type: ShadingType.CLEAR, fill: "1E1B4B" },
+    borders: cellBorder,
+    children: [new Paragraph({
+      alignment: align,
+      children: [new TextRun({ text, bold: true, color: "FFFFFF", size: 18, font: "Calibri" })]
+    })]
+  });
+
+  const makeDataCell = (text, isWin, align = AlignmentType.RIGHT) => new TableCell({
+    shading: isWin ? { type: ShadingType.CLEAR, fill: "ECFEFF" } : undefined,
+    borders: cellBorder,
+    children: [new Paragraph({
+      alignment: align,
+      children: [new TextRun({ text, bold: isWin, color: isWin ? "0E7490" : "0F172A", size: 18, font: "Calibri" })]
+    })]
+  });
+
+  const children = [
+    new Paragraph({
+      heading: HeadingLevel.HEADING_1,
+      children: [new TextRun({ text: `THE VAULT GATEWAY — ${r.badge}: ${r.title}`, bold: true, size: 32, color: "0F172A", font: "Calibri" })]
+    }),
+    new Paragraph({
+      spacing: { after: 80 },
+      children: [new TextRun({ text: "FAST NUCES · BSAI-3B · Programming for AI | Members: Sahrish Batool (25F-0038) & Muhammad Moaz Shafie (25F-0029) | Supervisor: Riyan Athar", size: 18, color: "475569", font: "Calibri" })]
+    }),
+    new Paragraph({
+      spacing: { after: 200 },
+      children: [new TextRun({ text: `Report Generated: ${ts}`, size: 18, color: "64748B", italics: true, font: "Calibri" })]
+    }),
+    new Paragraph({
+      spacing: { after: 120 },
+      children: [
+        new TextRun({ text: "Overview: ", bold: true, size: 22, color: "0F172A", font: "Calibri" }),
+        new TextRun({ text: r.sub, size: 22, color: "1E293B", font: "Calibri" })
+      ]
+    }),
+    new Paragraph({
+      spacing: { after: 240 },
+      children: [
+        new TextRun({ text: "Key Finding: ", bold: true, size: 22, color: "0F172A", font: "Calibri" }),
+        new TextRun({ text: stripHtml(r.work), size: 22, color: "1E293B", font: "Calibri" })
+      ]
+    })
+  ];
+
+  sections.forEach(sec => {
+    children.push(
+      new Paragraph({
+        heading: HeadingLevel.HEADING_2,
+        spacing: { before: 200, after: 80 },
+        children: [new TextRun({ text: `Dataset: ${sec.name}`, bold: true, size: 26, color: "6D28D9", font: "Calibri" })]
+      }),
+      new Paragraph({
+        spacing: { after: 120 },
+        children: [new TextRun({ text: sec.sub, size: 18, color: "64748B", font: "Calibri" })]
+      })
+    );
+
+    const headerRow = new TableRow({
+      tableHeader: true,
+      children: [
+        makeHeaderCell("Model", AlignmentType.LEFT),
+        makeHeaderCell("Accuracy"),
+        makeHeaderCell("Precision"),
+        makeHeaderCell("Recall"),
+        makeHeaderCell("F1 Score"),
+        makeHeaderCell("FP"),
+        makeHeaderCell("FN")
+      ]
+    });
+
+    const dataRows = sec.rows.map((row, idx) => new TableRow({
+      children: [
+        makeDataCell(row.m, idx === 0, AlignmentType.LEFT),
+        makeDataCell(row.te.toFixed(4), idx === 0),
+        makeDataCell(row.p.toFixed(4), idx === 0),
+        makeDataCell(row.r.toFixed(4), idx === 0),
+        makeDataCell(row.f.toFixed(4), idx === 0),
+        makeDataCell(String(row.fp), idx === 0),
+        makeDataCell(String(row.fn), idx === 0)
+      ]
+    }));
+
+    children.push(new Table({
+      width: { size: 100, type: WidthType.PERCENTAGE },
+      rows: [headerRow, ...dataRows]
+    }));
+
+    children.push(new Paragraph({
+      spacing: { before: 100, after: 200 },
+      children: [
+        new TextRun({ text: "Top Features: ", bold: true, size: 18, color: "475569", font: "Calibri" }),
+        new TextRun({ text: sec.imp.map(x => `${x[0]} (${x[1]})`).join(" • "), size: 18, color: "64748B", font: "Calibri" })
+      ]
+    }));
+  });
+
+  children.push(new Paragraph({
+    spacing: { before: 280 },
+    children: [new TextRun({ text: "Generated directly from The Vault Gateway 3D AI Model Training Center.", size: 16, italics: true, color: "94A3B8", font: "Calibri" })]
+  }));
+
+  const doc = new Document({
+    sections: [{ properties: {}, children }]
+  });
+
+  const blob = await Packer.toBlob(doc);
+  triggerDownload(blob, `${slug}.docx`);
+}
+
+function exportPDF() {
+  playClickSFX();
+  const { r, sections, ts } = getExportData();
+  const html = buildReportHTML(r, sections, ts);
+  const w = window.open("", "_blank", "width=900,height=720");
+  if (!w) {
+    showToast("Popup blocked! Downloading .docx instead.");
+    exportDOCX();
+    return;
+  }
+  w.document.open();
+  w.document.write(html + `<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script>`);
+  w.document.close();
+  showToast("Print / Save as PDF window opened!");
+}
+
+function openVivaPreviewModal() {
+  playClickSFX();
+  const { r, sections, ts } = getExportData();
+  let existing = document.getElementById("vivaPreviewModal");
+  if (existing) existing.remove();
+
+  const modal = document.createElement("div");
+  modal.id = "vivaPreviewModal";
+  modal.style.cssText = `
+    position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center;
+    padding:18px; background:rgba(5,3,11,0.82); backdrop-filter:blur(8px);
+  `;
+  const reportHtml = buildReportHTML(r, sections, ts);
+  modal.innerHTML = `
+    <div style="width:min(920px,96vw); height:min(82vh,820px); background:#0c081d; border:1px solid rgba(34,211,238,0.65); border-radius:18px; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 30px 90px #000;">
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 18px; background:rgba(16,10,34,0.98); border-bottom:1px solid rgba(168,85,247,0.4);">
+        <div style="font:700 12px var(--mono); color:#22d3ee;">VIVA REPORT &amp; PDF PREVIEW — ${r.badge}: ${r.title}</div>
+        <div style="display:flex; gap:8px;">
+          <button class="mini-btn" onclick="exportPDF()">🖨 Print / PDF</button>
+          <button class="mini-btn" onclick="exportDOCX()">📄 .DOCX</button>
+          <button class="mini-btn" onclick="exportCSV()">📊 .CSV</button>
+          <button class="mini-btn" onclick="exportMD()">📋 .MD</button>
+          <button class="close-btn" onclick="document.getElementById('vivaPreviewModal').remove()">✕</button>
+        </div>
+      </div>
+      <iframe id="vivaPreviewFrame" style="flex:1; width:100%; border:none; background:#fff;"></iframe>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  const frame = document.getElementById("vivaPreviewFrame");
+  frame.srcdoc = reportHtml;
+}
+
+// ==================== RAZOR-SHARP HIGH-DPI THREE.JS ====================
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
+renderer.setSize(window.innerWidth, window.innerHeight, false);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.32;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b1024);
+scene.fog = new THREE.FogExp2(0x0d1226, 0.0068);
+
+const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 320);
+camera.position.set(0, 2.2, 8.6);
+
+const maxAniso = renderer.capabilities.getMaxAnisotropy();
+
+function makeBrushedMetalTex() {
+  const c = document.createElement("canvas"); c.width = 1024; c.height = 1024;
+  const g = c.getContext("2d");
+  g.fillStyle = "#242730"; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 3200; i++) {
+    const v = 28 + Math.floor(Math.random() * 48);
+    g.fillStyle = `rgb(${v},${v+2},${v+8})`;
+    g.fillRect(0, Math.random() * 1024, 1024, 1.5);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = maxAniso;
+  t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.magFilter = THREE.LinearFilter;
+  return t;
+}
+
+function makeCrispSign(title, subtitle, accent) {
+  const c = document.createElement("canvas"); c.width = 2048; c.height = 512;
+  const g = c.getContext("2d");
+  g.fillStyle = "#080614"; g.fillRect(0, 0, 2048, 512);
+  g.strokeStyle = accent; g.lineWidth = 18; g.strokeRect(16, 16, 2016, 480);
+  g.font = "bold 112px 'Space Grotesk', 'Segoe UI', sans-serif"; g.fillStyle = "#ffffff";
+  g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText(title, 1024, 208);
+  if (subtitle) {
+    g.font = "700 60px 'JetBrains Mono', monospace"; g.fillStyle = accent;
+    g.fillText(subtitle, 1024, 356);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.anisotropy = maxAniso;
+  t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.magFilter = THREE.LinearFilter;
+  t.generateMipmaps = true;
+  return t;
+}
+
+function makeBuildingWindowTex() {
+  const c = document.createElement("canvas"); c.width = 256; c.height = 512;
+  const g = c.getContext("2d");
+  g.fillStyle = "#0b1120"; g.fillRect(0, 0, 256, 512);
+  for (let y = 10; y < 500; y += 22) {
+    for (let x = 12; x < 244; x += 24) {
+      const r = Math.random();
+      if (r > 0.62) {
+        g.fillStyle = r > 0.9 ? "#fde68a" : r > 0.8 ? "#a5f3fc" : "#cbd5e1";
+        g.globalAlpha = 0.35 + Math.random() * 0.55;
+        g.fillRect(x, y, 12, 12);
+      }
+    }
+  }
+  g.globalAlpha = 1;
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = maxAniso;
+  return t;
+}
+
+function makeTileFloorTex() {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 512;
+  const g = c.getContext("2d");
+  g.fillStyle = "#0e1322"; g.fillRect(0, 0, 512, 512);
+  // Subtle alternating slate panels
+  for (let y = 0; y < 512; y += 128) {
+    for (let x = 0; x < 512; x += 128) {
+      const alt = ((x + y) / 128) % 2 === 0;
+      g.fillStyle = alt ? "#12182b" : "#0f1526";
+      g.fillRect(x + 2, y + 2, 124, 124);
+      g.strokeStyle = "rgba(99,102,241,0.16)";
+      g.lineWidth = 2;
+      g.strokeRect(x + 1, y + 1, 126, 126);
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(16, 13);
+  t.anisotropy = maxAniso;
+  return t;
+}
+
+function makeServerRackFrontTex(accentHex) {
+  const c = document.createElement("canvas"); c.width = 256; c.height = 512;
+  const g = c.getContext("2d");
+  g.fillStyle = "#090d16"; g.fillRect(0, 0, 256, 512);
+  // Brushed bezel frame
+  g.strokeStyle = "#1e293b"; g.lineWidth = 10; g.strokeRect(5, 5, 246, 502);
+  for (let u = 0; u < 14; u++) {
+    const y = 24 + u * 33;
+    g.fillStyle = u % 3 === 0 ? "#111827" : "#0c1322";
+    g.fillRect(18, y, 220, 26);
+    g.strokeStyle = "#1e293b"; g.lineWidth = 1.5; g.strokeRect(18, y, 220, 26);
+    // Drive bays / ventilation mesh
+    for (let bx = 28; bx < 168; bx += 14) {
+      g.fillStyle = "#05070e";
+      g.fillRect(bx, y + 6, 9, 14);
+    }
+    // Status LEDs
+    g.fillStyle = accentHex;
+    g.fillRect(182, y + 9, 16, 7);
+    g.fillStyle = (u % 4 === 0) ? "#34d399" : (u % 5 === 0 ? "#fbbf24" : "#38bdf8");
+    g.fillRect(206, y + 9, 8, 7);
+    g.fillStyle = accentHex;
+    g.fillRect(220, y + 9, 6, 7);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.anisotropy = maxAniso;
+  return t;
+}
+
+function makeWallPanelTex() {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 512;
+  const g = c.getContext("2d");
+  g.fillStyle = "#141029"; g.fillRect(0, 0, 512, 512);
+  for (let x = 0; x < 512; x += 64) {
+    g.fillStyle = (x / 64) % 2 === 0 ? "#171330" : "#131026";
+    g.fillRect(x + 2, 0, 60, 512);
+    g.fillStyle = "rgba(148,163,184,0.06)";
+    g.fillRect(x, 0, 2, 512);
+  }
+  // Subtle horizontal architectural trim
+  g.fillStyle = "rgba(34,211,238,0.12)";
+  g.fillRect(0, 120, 512, 4);
+  g.fillRect(0, 390, 512, 4);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = maxAniso;
+  return t;
+}
+
+function makeSkyDome() {
+  const c = document.createElement("canvas"); c.width = 64; c.height = 512;
+  const g = c.getContext("2d");
+  const grad = g.createLinearGradient(0, 0, 0, 512);
+  grad.addColorStop(0.0, "#040611");
+  grad.addColorStop(0.35, "#0b122b");
+  grad.addColorStop(0.50, "#172144");
+  grad.addColorStop(0.58, "#2b204d");
+  grad.addColorStop(0.64, "#3b2352");
+  grad.addColorStop(1.0, "#080b16");
+  g.fillStyle = grad; g.fillRect(0, 0, 64, 512);
+  const t = new THREE.CanvasTexture(c);
+  return new THREE.Mesh(
+    new THREE.SphereGeometry(245, 32, 24),
+    new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, fog: false })
+  );
+}
+
+// ==================== STAGE 1: HIGH-DETAIL CYBER TRAINING CENTER DUAL-DOOR GATEWAY ====================
+const vaultGrp = new THREE.Group();
+scene.add(vaultGrp);
+
+// Cinematic dual-tone purple + cyan lighting
+vaultGrp.add(new THREE.AmbientLight(0x6d28d9, 0.55));
+const vHemi = new THREE.HemisphereLight(0x38bdf8, 0x1e1b4b, 0.85);
+vaultGrp.add(vHemi);
+const vKey = new THREE.DirectionalLight(0xe0f2fe, 1.85);
+vKey.position.set(2, 11, 13);
+vaultGrp.add(vKey);
+const vNeonL = new THREE.PointLight(0xd946ef, 6.5, 28);
+vNeonL.position.set(-6.8, 2.2, 5.2);
+vaultGrp.add(vNeonL);
+const vNeonR = new THREE.PointLight(0x06b6d4, 6.5, 28);
+vNeonR.position.set(6.8, 2.2, 5.2);
+vaultGrp.add(vNeonR);
+const vInnerGlow = new THREE.PointLight(0x38bdf8, 7.5, 20);
+vInnerGlow.position.set(0, 1.2, -4.5);
+vaultGrp.add(vInnerGlow);
+const vFloorBounce = new THREE.PointLight(0xa855f7, 3.2, 16);
+vFloorBounce.position.set(0, -2.5, 2.5);
+vaultGrp.add(vFloorBounce);
+
+// Procedural PBR textures for crisp metallic panels & reflective tiled floor
+function makeVaultFloorTex() {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 512;
+  const g = c.getContext("2d");
+  g.fillStyle = "#060914"; g.fillRect(0, 0, 512, 512);
+  for (let y = 0; y < 512; y += 128) {
+    for (let x = 0; x < 512; x += 128) {
+      const shade = ((x + y) / 128) % 2 === 0 ? "#0a1024" : "#080d1d";
+      g.fillStyle = shade;
+      g.fillRect(x + 2, y + 2, 124, 124);
+      g.strokeStyle = "rgba(56, 189, 248, 0.22)";
+      g.lineWidth = 2;
+      g.strokeRect(x + 2, y + 2, 124, 124);
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(6, 5);
+  t.anisotropy = maxAniso;
+  return t;
+}
+
+function makeDoorArmorTex() {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 1024;
+  const g = c.getContext("2d");
+  const grad = g.createLinearGradient(0, 0, 512, 0);
+  grad.addColorStop(0, "#1e293b");
+  grad.addColorStop(0.5, "#334155");
+  grad.addColorStop(1, "#0f172a");
+  g.fillStyle = grad; g.fillRect(0, 0, 512, 1024);
+  // Subtle panel seams & rivets
+  g.strokeStyle = "rgba(15, 23, 42, 0.85)"; g.lineWidth = 8;
+  for (let y = 128; y < 1024; y += 192) {
+    g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke();
+    g.strokeStyle = "rgba(56, 189, 248, 0.14)"; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(0, y + 5); g.lineTo(512, y + 5); g.stroke();
+    g.strokeStyle = "rgba(15, 23, 42, 0.85)"; g.lineWidth = 8;
+  }
+  // Brushed horizontal grain
+  for (let i = 0; i < 650; i++) {
+    g.fillStyle = `rgba(255,255,255,${Math.random() * 0.03})`;
+    g.fillRect(0, Math.random() * 1024, 512, 1.5);
+  }
+  // Corner hex bolts
+  g.fillStyle = "#64748b";
+  [36, 476].forEach(bx => {
+    for (let by = 64; by < 1000; by += 192) {
+      g.beginPath(); g.arc(bx, by, 7, 0, Math.PI * 2); g.fill();
+    }
+  });
+  const t = new THREE.CanvasTexture(c);
+  t.anisotropy = maxAniso;
+  return t;
+}
+
+function makeShieldLockTex() {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 512;
+  const g = c.getContext("2d");
+  g.clearRect(0, 0, 512, 512);
+  // Outer radial glow
+  const rg = g.createRadialGradient(256, 256, 80, 256, 256, 245);
+  rg.addColorStop(0, "rgba(34, 211, 238, 0.30)");
+  rg.addColorStop(0.65, "rgba(168, 85, 247, 0.14)");
+  rg.addColorStop(1, "rgba(0, 0, 0, 0)");
+  g.fillStyle = rg; g.fillRect(0, 0, 512, 512);
+
+  // Outer segmented cyan ring
+  g.strokeStyle = "#38bdf8"; g.lineWidth = 12;
+  g.shadowColor = "#22d3ee"; g.shadowBlur = 22;
+  g.beginPath(); g.arc(256, 256, 214, 0, Math.PI * 2); g.stroke();
+  g.strokeStyle = "#c084fc"; g.lineWidth = 5;
+  g.shadowColor = "#a855f7"; g.shadowBlur = 16;
+  g.setLineDash([28, 18]);
+  g.beginPath(); g.arc(256, 256, 192, 0, Math.PI * 2); g.stroke();
+  g.setLineDash([]);
+
+  // Shield outline
+  g.strokeStyle = "#38bdf8"; g.lineWidth = 14;
+  g.shadowColor = "#22d3ee"; g.shadowBlur = 20;
+  g.beginPath();
+  g.moveTo(256, 108);
+  g.lineTo(372, 152);
+  g.quadraticCurveTo(372, 304, 256, 400);
+  g.quadraticCurveTo(140, 304, 140, 152);
+  g.closePath(); g.stroke();
+
+  // Padlock body
+  g.fillStyle = "#38bdf8";
+  (function(){
+    const rx=202, ry=234, rw=108, rh=88, rr=14;
+    g.beginPath();
+    g.moveTo(rx+rr, ry);
+    g.arcTo(rx+rw, ry, rx+rw, ry+rh, rr);
+    g.arcTo(rx+rw, ry+rh, rx, ry+rh, rr);
+    g.arcTo(rx, ry+rh, rx, ry, rr);
+    g.arcTo(rx, ry, rx+rw, ry, rr);
+    g.closePath(); g.fill();
+  })();
+  // Padlock shackle
+  g.strokeStyle = "#38bdf8"; g.lineWidth = 18;
+  g.beginPath(); g.arc(256, 234, 34, Math.PI, 0, false); g.stroke();
+  // Keyhole cutout
+  g.fillStyle = "#060b1c";
+  g.beginPath(); g.arc(256, 268, 11, 0, Math.PI * 2); g.fill();
+  g.fillRect(250, 274, 12, 28);
+  const t = new THREE.CanvasTexture(c);
+  t.anisotropy = maxAniso;
+  return t;
+}
+
+function makeSidePanelTex(lines, accent = "#22d3ee") {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 768;
+  const g = c.getContext("2d");
+  const bg = g.createLinearGradient(0, 0, 0, 768);
+  bg.addColorStop(0, "rgba(15, 10, 36, 0.94)");
+  bg.addColorStop(1, "rgba(6, 12, 28, 0.96)");
+  g.fillStyle = bg; g.fillRect(0, 0, 512, 768);
+  // Subtle scanlines
+  g.fillStyle = "rgba(255,255,255,0.025)";
+  for (let y = 0; y < 768; y += 8) g.fillRect(0, y, 512, 2);
+  // Double neon border
+  g.strokeStyle = accent; g.lineWidth = 10;
+  g.shadowColor = accent; g.shadowBlur = 18;
+  g.strokeRect(14, 14, 484, 740);
+  g.strokeStyle = "rgba(192, 132, 252, 0.55)"; g.lineWidth = 3;
+  g.strokeRect(30, 30, 452, 708);
+
+  g.font = "700 58px 'Space Grotesk', sans-serif";
+  g.fillStyle = "#f0f9ff";
+  g.textAlign = "center";
+  g.shadowColor = accent; g.shadowBlur = 16;
+  const startY = lines.length === 3 ? 255 : 210;
+  lines.forEach((ln, i) => g.fillText(ln, 256, startY + i * 84));
+  g.font = "700 66px 'JetBrains Mono', monospace";
+  g.fillStyle = accent;
+  g.fillText(">>>", 256, 635);
+  const t = new THREE.CanvasTexture(c);
+  t.anisotropy = maxAniso;
+  return t;
+}
+
+function makeHeaderBannerTex(title) {
+  const c = document.createElement("canvas"); c.width = 1536; c.height = 256;
+  const g = c.getContext("2d");
+  const bg = g.createLinearGradient(0, 0, 1536, 0);
+  bg.addColorStop(0, "#0b0820");
+  bg.addColorStop(0.5, "#111638");
+  bg.addColorStop(1, "#0b0820");
+  g.fillStyle = bg; g.fillRect(0, 0, 1536, 256);
+  // Glowing border frame
+  g.strokeStyle = "#d946ef"; g.lineWidth = 12;
+  g.shadowColor = "#c084fc"; g.shadowBlur = 24;
+  g.strokeRect(10, 10, 1516, 236);
+  g.strokeStyle = "#22d3ee"; g.lineWidth = 5;
+  g.shadowColor = "#22d3ee"; g.shadowBlur = 16;
+  g.strokeRect(24, 24, 1488, 208);
+
+  g.font = "700 108px 'Space Grotesk', sans-serif";
+  g.fillStyle = "#e0f2fe";
+  g.textAlign = "center"; g.textBaseline = "middle";
+  g.shadowColor = "#22d3ee"; g.shadowBlur = 26;
+  g.fillText(title, 768, 132);
+  const t = new THREE.CanvasTexture(c);
+  t.anisotropy = maxAniso;
+  return t;
+}
+
+function makeGlobeTex() {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 256;
+  const g = c.getContext("2d");
+  g.fillStyle = "#041630"; g.fillRect(0, 0, 512, 256);
+  g.strokeStyle = "rgba(56, 189, 248, 0.72)"; g.lineWidth = 1.5;
+  for (let x = 0; x <= 512; x += 24) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 256); g.stroke(); }
+  for (let y = 0; y <= 256; y += 24) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
+  g.fillStyle = "rgba(56, 189, 248, 0.62)";
+  for (let i = 0; i < 48; i++) {
+    const cx = Math.random() * 512, cy = 34 + Math.random() * 188;
+    g.beginPath(); g.ellipse(cx, cy, 12 + Math.random() * 26, 7 + Math.random() * 14, Math.random(), 0, Math.PI * 2); g.fill();
+  }
+  return new THREE.CanvasTexture(c);
+}
+
+const vMetalMat = new THREE.MeshStandardMaterial({ map: makeDoorArmorTex(), color: 0x94a3b8, metalness: 0.9, roughness: 0.24 });
+const vDarkMat  = new THREE.MeshStandardMaterial({ color: 0x0b0f22, metalness: 0.85, roughness: 0.32 });
+const vCyanMat  = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
+const vPurpMat  = new THREE.MeshBasicMaterial({ color: 0xd946ef });
+const vBlueMat  = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+
+// Reflective tiled cyber corridor floor + glowing perspective guide strips
+const vFloor = new THREE.Mesh(
+  new THREE.PlaneGeometry(40, 28),
+  new THREE.MeshStandardMaterial({ map: makeVaultFloorTex(), color: 0x94a3b8, roughness: 0.14, metalness: 0.88 })
+);
+vFloor.rotation.x = -Math.PI / 2; vFloor.position.set(0, -3.55, -0.5); vaultGrp.add(vFloor);
+[-5.8, -3.4, 3.4, 5.8].forEach((lx, i) => {
+  const flLine = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.03, 20), i === 0 || i === 3 ? vCyanMat : vPurpMat);
+  flLine.position.set(lx, -3.53, 1.5); vaultGrp.add(flLine);
+});
+
+// Outer layered circular blast-door bulkhead rings + mechanical tick segments
+const outerFrame = new THREE.Mesh(new THREE.TorusGeometry(4.42, 0.46, 20, 72), vDarkMat);
+outerFrame.position.z = -0.35; vaultGrp.add(outerFrame);
+const outerPurpRing = new THREE.Mesh(new THREE.TorusGeometry(4.06, 0.095, 16, 88), vPurpMat);
+outerPurpRing.position.z = 0.08; vaultGrp.add(outerPurpRing);
+const outerCyanRing = new THREE.Mesh(new THREE.TorusGeometry(4.62, 0.065, 16, 88), vCyanMat);
+outerCyanRing.position.z = 0.05; vaultGrp.add(outerCyanRing);
+const innerRing = new THREE.Mesh(new THREE.TorusGeometry(3.52, 0.075, 16, 88), vBlueMat);
+innerRing.position.z = 0.11; vaultGrp.add(innerRing);
+
+// Radial illuminated gear ticks around the portal frame
+const vTicks = [];
+for (let i = 0; i < 24; i++) {
+  const a = (i / 24) * Math.PI * 2;
+  const tick = new THREE.Mesh(
+    new THREE.BoxGeometry(0.16, 0.42, 0.24),
+    i % 2 === 0 ? vCyanMat : vPurpMat
+  );
+  tick.position.set(Math.cos(a) * 4.32, Math.sin(a) * 4.32, 0.18);
+  tick.rotation.z = a - Math.PI / 2;
+  vaultGrp.add(tick);
+  vTicks.push(tick);
+}
+
+// Angled side corridor buttress columns with dual neon strips
+[-5.45, 5.45].forEach((bx, idx) => {
+  const col = new THREE.Mesh(new THREE.BoxGeometry(0.75, 8.8, 1.05), vDarkMat);
+  col.position.set(bx, 0.65, 0.28);
+  col.rotation.z = idx === 0 ? -0.06 : 0.06;
+  vaultGrp.add(col);
+  const strip = new THREE.Mesh(new THREE.BoxGeometry(0.12, 8.6, 1.1), idx === 0 ? vPurpMat : vCyanMat);
+  strip.position.set(bx + (idx === 0 ? 0.32 : -0.32), 0.65, 0.3);
+  strip.rotation.z = idx === 0 ? -0.06 : 0.06;
+  vaultGrp.add(strip);
+});
+
+// Top "CYBER TRAINING CENTER" header neon arch sign
+const topArch = new THREE.Mesh(new THREE.BoxGeometry(10.4, 1.48, 0.72), vDarkMat);
+topArch.position.set(0, 4.55, 0.18); vaultGrp.add(topArch);
+const topSign = new THREE.Mesh(
+  new THREE.PlaneGeometry(9.9, 1.32),
+  new THREE.MeshBasicMaterial({ map: makeHeaderBannerTex("CYBER TRAINING CENTER") })
+);
+topSign.position.set(0, 4.55, 0.56); vaultGrp.add(topSign);
+const topNeonBorder = new THREE.Mesh(new THREE.BoxGeometry(10.55, 0.09, 0.78), vPurpMat);
+topNeonBorder.position.set(0, 5.3, 0.18); vaultGrp.add(topNeonBorder);
+
+// Left & right angled neon side walls + tagline panels
+const sideLeft = new THREE.Mesh(new THREE.BoxGeometry(2.7, 8.7, 0.6), vDarkMat);
+sideLeft.position.set(-7.35, 0.72, 0.3); sideLeft.rotation.y = 0.26; vaultGrp.add(sideLeft);
+const sideLeftSign = new THREE.Mesh(
+  new THREE.PlaneGeometry(2.25, 3.45),
+  new THREE.MeshBasicMaterial({ map: makeSidePanelTex(["LEARN", "PRACTICE", "INNOVATE"], "#22d3ee"), transparent: true })
+);
+sideLeftSign.position.set(-7.22, 0.45, 0.66); sideLeftSign.rotation.y = 0.26; vaultGrp.add(sideLeftSign);
+
+const sideRight = new THREE.Mesh(new THREE.BoxGeometry(2.7, 8.7, 0.6), vDarkMat);
+sideRight.position.set(7.35, 0.72, 0.3); sideRight.rotation.y = -0.26; vaultGrp.add(sideRight);
+const sideRightSign = new THREE.Mesh(
+  new THREE.PlaneGeometry(2.25, 3.45),
+  new THREE.MeshBasicMaterial({ map: makeSidePanelTex(["BUILD", "YOUR", "CYBER", "FUTURE"], "#38bdf8"), transparent: true })
+);
+sideRightSign.position.set(7.22, 0.45, 0.66); sideRightSign.rotation.y = -0.26; vaultGrp.add(sideRightSign);
+
+// Interior holographic command room revealed when the double doors open
+const backWall = new THREE.Mesh(new THREE.PlaneGeometry(26, 15), new THREE.MeshBasicMaterial({ color: 0x050818 }));
+backWall.position.set(0, 1.5, -10.8); vaultGrp.add(backWall);
+
+// Ceiling light rings inside the command room
+const cRing1 = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.09, 12, 64), vBlueMat);
+cRing1.rotation.x = Math.PI / 2; cRing1.position.set(0, 3.65, -5.2); vaultGrp.add(cRing1);
+const cRing2 = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.07, 12, 48), vPurpMat);
+cRing2.rotation.x = Math.PI / 2; cRing2.position.set(0, 3.55, -5.2); vaultGrp.add(cRing2);
+
+// Pedestal + rotating holographic globe + orbital data ring
+const holoBase = new THREE.Mesh(new THREE.CylinderGeometry(2.25, 2.6, 0.46, 48), vDarkMat);
+holoBase.position.set(0, -3.32, -5.2); vaultGrp.add(holoBase);
+const holoBaseRing = new THREE.Mesh(new THREE.TorusGeometry(2.42, 0.07, 12, 48), vCyanMat);
+holoBaseRing.rotation.x = Math.PI / 2; holoBaseRing.position.set(0, -3.08, -5.2); vaultGrp.add(holoBaseRing);
+
+const holoGlobe = new THREE.Mesh(
+  new THREE.SphereGeometry(1.58, 32, 24),
+  new THREE.MeshBasicMaterial({ map: makeGlobeTex(), transparent: true, opacity: 0.94 })
+);
+holoGlobe.position.set(0, -0.35, -5.2); vaultGrp.add(holoGlobe);
+const holoWire = new THREE.Mesh(
+  new THREE.SphereGeometry(1.66, 20, 14),
+  new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.36 })
+);
+holoWire.position.set(0, -0.35, -5.2); vaultGrp.add(holoWire);
+const holoOrbit = new THREE.Mesh(
+  new THREE.TorusGeometry(2.15, 0.035, 10, 64),
+  new THREE.MeshBasicMaterial({ color: 0xd946ef, transparent: true, opacity: 0.78 })
+);
+holoOrbit.position.set(0, -0.35, -5.2);
+holoOrbit.rotation.set(1.18, 0.3, 0);
+vaultGrp.add(holoOrbit);
+
+// Glowing vertical projector beam beneath the globe
+const holoBeam = new THREE.Mesh(
+  new THREE.CylinderGeometry(1.55, 2.2, 5.4, 32, 1, true),
+  new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.16, side: THREE.DoubleSide })
+);
+holoBeam.position.set(0, -0.7, -5.2); vaultGrp.add(holoBeam);
+
+// Floating cyber energy particles in the gateway
+const vPartGeo = new THREE.BufferGeometry();
+const vPartPts = [];
+for (let i = 0; i < 180; i++) {
+  vPartPts.push((Math.random() - 0.5) * 18, -3.2 + Math.random() * 8.5, -8 + Math.random() * 14);
+}
+vPartGeo.setAttribute("position", new THREE.Float32BufferAttribute(vPartPts, 3));
+const vParticles = new THREE.Points(
+  vPartGeo,
+  new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.11, transparent: true, opacity: 0.65 })
+);
+vaultGrp.add(vParticles);
+
+// Ambient glowing command screens behind globe
+[-3.9, -1.95, 1.95, 3.9].forEach((mx, i) => {
+  const mon = new THREE.Mesh(
+    new THREE.BoxGeometry(1.4, 0.88, 0.08),
+    new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0x0ea5e9 : 0xa855f7, transparent: true, opacity: 0.68 })
+  );
+  mon.position.set(mx, -0.9, -7.8 + Math.abs(mx) * 0.25);
+  vaultGrp.add(mon);
+});
+
+// DUAL HEAVY BLAST DOORS (left & right armored wings with glowing shield-locks)
+const shieldTex = makeShieldLockTex();
+const shieldMat = new THREE.MeshBasicMaterial({ map: shieldTex, transparent: true });
+
+const doorLeft = new THREE.Group();
+doorLeft.position.set(-1.95, 0, 0.32);
+vaultGrp.add(doorLeft);
+const dlSlab = new THREE.Mesh(new THREE.BoxGeometry(3.85, 7.25, 0.48), vMetalMat);
+doorLeft.add(dlSlab);
+const dlEdge = new THREE.Mesh(new THREE.BoxGeometry(0.14, 7.3, 0.54), vCyanMat);
+dlEdge.position.x = 1.92; doorLeft.add(dlEdge);
+const dlTrim = new THREE.Mesh(new THREE.BoxGeometry(0.1, 7.3, 0.52), vPurpMat);
+dlTrim.position.x = -1.72; doorLeft.add(dlTrim);
+const dlShield = new THREE.Mesh(new THREE.PlaneGeometry(2.45, 2.45), shieldMat);
+dlShield.position.set(0.35, 0, 0.27); doorLeft.add(dlShield);
+
+const doorRight = new THREE.Group();
+doorRight.position.set(1.95, 0, 0.32);
+vaultGrp.add(doorRight);
+const drSlab = new THREE.Mesh(new THREE.BoxGeometry(3.85, 7.25, 0.48), vMetalMat);
+doorRight.add(drSlab);
+const drEdge = new THREE.Mesh(new THREE.BoxGeometry(0.14, 7.3, 0.54), vCyanMat);
+drEdge.position.x = -1.92; doorRight.add(drEdge);
+const drTrim = new THREE.Mesh(new THREE.BoxGeometry(0.1, 7.3, 0.52), vPurpMat);
+drTrim.position.x = 1.72; doorRight.add(drTrim);
+const drShield = new THREE.Mesh(new THREE.PlaneGeometry(2.45, 2.45), shieldMat);
+drShield.position.set(-0.35, 0, 0.27); doorRight.add(drShield);
+
+// ==================== STAGE 3: ENHANCED NIGHT CAMPUS + 3 DATA CENTERS + 5 ROOMS ====================
+const bldgGrp = new THREE.Group();
+bldgGrp.visible = false;
+scene.add(bldgGrp);
+
+const skyMesh = makeSkyDome();
+bldgGrp.add(skyMesh);
+
+function makeDaySkyDome() {
+  const c = document.createElement("canvas"); c.width = 64; c.height = 512;
+  const g = c.getContext("2d");
+  const grad = g.createLinearGradient(0, 0, 0, 512);
+  grad.addColorStop(0.0, "#1d4ed8");
+  grad.addColorStop(0.32, "#3b82f6");
+  grad.addColorStop(0.55, "#7dd3fc");
+  grad.addColorStop(0.68, "#e0f2fe");
+  grad.addColorStop(1.0, "#cbd5e1");
+  g.fillStyle = grad; g.fillRect(0, 0, 64, 512);
+  const t = new THREE.CanvasTexture(c);
+  return new THREE.Mesh(
+    new THREE.SphereGeometry(246, 32, 24),
+    new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, fog: false })
+  );
+}
+const daySkyMesh = makeDaySkyDome();
+daySkyMesh.visible = false;
+bldgGrp.add(daySkyMesh);
+
+const starGeo = new THREE.BufferGeometry();
+const starPts = [];
+for (let i = 0; i < 1200; i++) {
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.random() * Math.PI * 0.46;
+  const rad = 165 + Math.random() * 55;
+  starPts.push(rad * Math.sin(phi) * Math.cos(theta), rad * Math.cos(phi) + 12, rad * Math.sin(phi) * Math.sin(theta));
+}
+starGeo.setAttribute("position", new THREE.Float32BufferAttribute(starPts, 3));
+const starsPoints = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xe2e8f0, size: 0.78, transparent: true, opacity: 0.88, fog: false }));
+bldgGrp.add(starsPoints);
+
+// Glowing moon orb (night) & sun orb (day)
+const moonOrb = new THREE.Mesh(new THREE.SphereGeometry(5.5, 24, 24), new THREE.MeshBasicMaterial({ color: 0xe0e7ff, fog: false }));
+moonOrb.position.set(60, 72, -135);
+bldgGrp.add(moonOrb);
+const sunOrb = new THREE.Mesh(new THREE.SphereGeometry(6.8, 24, 24), new THREE.MeshBasicMaterial({ color: 0xfef08a, fog: false }));
+sunOrb.position.set(58, 78, -135);
+sunOrb.visible = false;
+bldgGrp.add(sunOrb);
+
+const bldgAmbient = new THREE.AmbientLight(0x94a3b8, 0.62);
+bldgGrp.add(bldgAmbient);
+const moonLight = new THREE.DirectionalLight(0xc7d2fe, 1.35);
+moonLight.position.set(28, 48, 34); moonLight.castShadow = true;
+moonLight.shadow.mapSize.set(2048, 2048);
+moonLight.shadow.camera.left = -46; moonLight.shadow.camera.right = 46;
+moonLight.shadow.camera.top = 46; moonLight.shadow.camera.bottom = -46;
+bldgGrp.add(moonLight);
+const bldgHemi = new THREE.HemisphereLight(0x818cf8, 0x0f172a, 0.65);
+bldgGrp.add(bldgHemi);
+
+// Subtle rim directional light for crisp depth separation
+const rimDir = new THREE.DirectionalLight(0x22d3ee, 0.45);
+rimDir.position.set(-34, 18, -28);
+bldgGrp.add(rimDir);
+
+const winTex = makeBuildingWindowTex();
+const skylineMat = new THREE.MeshStandardMaterial({ map: winTex, color: 0x334155, roughness: 0.46, metalness: 0.48, emissive: 0x1e293b, emissiveMap: winTex, emissiveIntensity: 0.78 });
+const cityGrp = new THREE.Group();
+bldgGrp.add(cityGrp);
+
+// ==================== ALIGNED, ORGANIZED GRID CITY WITH DATA CENTER AT CENTER ====================
+const roadMat = new THREE.MeshStandardMaterial({ color: 0x141824, roughness: 0.82, metalness: 0.14 });
+const sidewalkMat = new THREE.MeshStandardMaterial({ color: 0x2a3142, roughness: 0.76, metalness: 0.12 });
+const laneLineMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.75 });
+const yellowLineMat = new THREE.MeshBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0.85 });
+
+// Main Ring & Avenue Road Grid surrounding the Data Center campus (X: -45.5..45.5, Z: -35.5..25.5)
+const roadDefs = [
+  // East-West Avenues
+  { x: 0, z: 36, w: 260, d: 12 },   // Front Grand Boulevard (in front of Data Center Gate)
+  { x: 0, z: 82, w: 260, d: 12 },   // Outer South Avenue
+  { x: 0, z: -48, w: 260, d: 12 },  // North Avenue (behind Data Center)
+  { x: 0, z: -94, w: 260, d: 12 },  // Outer North Avenue
+  // North-South Streets
+  { x: -60, z: -6, w: 12, d: 240 }, // West Avenue
+  { x: 60, z: -6, w: 12, d: 240 },  // East Avenue
+  { x: -108, z: -6, w: 12, d: 240 },// Outer West Avenue
+  { x: 108, z: -6, w: 12, d: 240 }, // Outer East Avenue
+  // Approach Driveway from Front Grand Boulevard straight into the Data Center Gate
+  { x: 0, z: 30.5, w: 14, d: 10.5 }
+];
+roadDefs.forEach(rd => {
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(rd.w, 0.08, rd.d), roadMat);
+  slab.position.set(rd.x, 0.01, rd.z);
+  slab.receiveShadow = true;
+  cityGrp.add(slab);
+
+  // Dashed lane markings
+  if (rd.w > rd.d && rd.w > 100) {
+    for (let lx = -120; lx <= 120; lx += 8) {
+      const dash = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.09, 0.24), yellowLineMat);
+      dash.position.set(lx, 0.02, rd.z);
+      cityGrp.add(dash);
+    }
+  } else if (rd.d > rd.w && rd.d > 100) {
+    for (let lz = -114; lz <= 104; lz += 8) {
+      const dash = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.09, 3.6), laneLineMat);
+      dash.position.set(rd.x, 0.02, lz);
+      cityGrp.add(dash);
+    }
+  }
+});
+
+// ==================== BIG ORGANIZED CITY: COMMERCIAL TOWERS + RESIDENTIAL HOUSES ====================
+function createHouse(hx, hz, rotY, wallHex, roofHex) {
+  const h = new THREE.Group();
+  h.position.set(hx, 0.12, hz);
+  h.rotation.y = rotY;
+  const wMat = new THREE.MeshStandardMaterial({ color: wallHex, roughness: 0.72, metalness: 0.08 });
+  const rMat = new THREE.MeshStandardMaterial({ color: roofHex, roughness: 0.62, metalness: 0.15 });
+  const winMat = new THREE.MeshBasicMaterial({ color: 0xfef3c7, transparent: true, opacity: 0.85 });
+  const doorMat = new THREE.MeshStandardMaterial({ color: 0x3b2f2f, roughness: 0.7 });
+
+  const body = new THREE.Mesh(new THREE.BoxGeometry(6.8, 4.2, 5.6), wMat);
+  body.position.y = 2.1; body.castShadow = true; body.receiveShadow = true; h.add(body);
+
+  // Pitched roof
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(5.6, 2.8, 4), rMat);
+  roof.rotation.y = Math.PI / 4;
+  roof.scale.set(1.0, 1.0, 0.84);
+  roof.position.y = 5.55; roof.castShadow = true; h.add(roof);
+
+  // Door & glowing windows
+  const door = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.0, 0.12), doorMat);
+  door.position.set(0, 1.0, 2.84); h.add(door);
+  [-1.9, 1.9].forEach(wx => {
+    const win = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.1, 0.1), winMat);
+    win.position.set(wx, 2.4, 2.83); h.add(win);
+    const winB = win.clone(); winB.position.z = -2.83; h.add(winB);
+  });
+  return h;
+}
+
+const lawnMat = new THREE.MeshStandardMaterial({ color: 0x1e3a2f, roughness: 0.9, metalness: 0.02 });
+const houseWallCols = [0xe2e8f0, 0xfde68a, 0xcbd5e1, 0xfed7aa, 0xbfdbfe];
+const houseRoofCols = [0x7c2d12, 0x334155, 0x991b1b, 0x1e3a8a, 0x3f6212];
+
+// Commercial Tower Blocks (inner ring framing the Cyber Training Center)
+const blockCenters = [];
+const xCols = [-132, -84, -30, 0, 30, 84, 132];
+const zRows = [-118, -71, -24, 12, 59, 106];
+xCols.forEach(bx => {
+  zRows.forEach(bz => {
+    // Keep the central Cyber Training Center campus completely clear
+    if (Math.abs(bx) < 52 && bz > -44 && bz < 32) return;
+    // Keep direct front approach avenue clear at (0, 59)
+    if (bx === 0 && bz === 59) return;
+    blockCenters.push([bx, bz]);
+  });
+});
+
+const towerColors = [0x334155, 0x3b4861, 0x2c3a52, 0x475569];
+blockCenters.forEach(([bx, bz], bi) => {
+  const isOuter = Math.abs(bx) >= 132 || Math.abs(bz) >= 106;
+  const bw = (Math.abs(bx) >= 84) ? 28 : 22;
+  const bd = 26;
+
+  if (isOuter) {
+    // Residential Neighborhood Block with lawns & aligned houses
+    const lawn = new THREE.Mesh(new THREE.BoxGeometry(bw + 6, 0.14, bd + 6), lawnMat);
+    lawn.position.set(bx, 0.05, bz); lawn.receiveShadow = true; cityGrp.add(lawn);
+
+    [[-bw * 0.28, -bd * 0.24], [bw * 0.28, -bd * 0.24], [-bw * 0.28, bd * 0.24], [bw * 0.28, bd * 0.24]].forEach(([ox, oz], hi) => {
+      const house = createHouse(
+        bx + ox, bz + oz,
+        oz < 0 ? Math.PI : 0,
+        houseWallCols[(bi + hi) % houseWallCols.length],
+        houseRoofCols[(bi + hi) % houseRoofCols.length]
+      );
+      cityGrp.add(house);
+    });
+  } else {
+    // Commercial Skyscraper Block with cleanly aligned towers
+    const pad = new THREE.Mesh(new THREE.BoxGeometry(bw + 4, 0.14, bd + 4), sidewalkMat);
+    pad.position.set(bx, 0.05, bz); pad.receiveShadow = true; cityGrp.add(pad);
+
+    [-bw * 0.25, bw * 0.25].forEach((ox, ti) => {
+      const h = 24 + ((bi * 13 + ti * 19) % 42);
+      const w = bw * 0.42;
+      const d = bd * 0.72;
+      const mat = skylineMat.clone();
+      mat.color.setHex(towerColors[(bi + ti) % towerColors.length]);
+      const tower = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      tower.position.set(bx + ox, h / 2, bz);
+      tower.castShadow = true; tower.receiveShadow = true; cityGrp.add(tower);
+
+      const crown = new THREE.Mesh(
+        new THREE.BoxGeometry(w + 0.35, 0.55, d + 0.35),
+        new THREE.MeshBasicMaterial({ color: (bi + ti) % 2 === 0 ? 0x22d3ee : 0xa855f7, transparent: true, opacity: 0.72 })
+      );
+      crown.position.set(bx + ox, h + 0.28, bz); cityGrp.add(crown);
+
+      if (h > 44) {
+        const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 8), new THREE.MeshBasicMaterial({ color: 0xf43f5e }));
+        beacon.position.set(bx + ox, h + 1.0, bz); cityGrp.add(beacon);
+      }
+    });
+  }
+});
+
+
+// Extra Outer Ring: More Residential Houses & Mid-Rise Apartment Buildings for a dense skyline
+for (let ang = 0; ang < 24; ang++) {
+  const a = (ang / 24) * Math.PI * 2;
+  const rx = Math.cos(a) * 172;
+  const rz = Math.sin(a) * 158;
+  if (ang % 3 === 0) {
+    // Mid-rise apartment building
+    const h = 18 + (ang % 5) * 6;
+    const mat = skylineMat.clone();
+    mat.color.setHex(towerColors[ang % towerColors.length]);
+    const bldg = new THREE.Mesh(new THREE.BoxGeometry(16, h, 14), mat);
+    bldg.position.set(rx, h / 2, rz);
+    bldg.rotation.y = -a;
+    cityGrp.add(bldg);
+  } else {
+    // Cluster of 2 cozy houses with yards
+    const h1 = createHouse(rx - 5, rz, -a, houseWallCols[ang % houseWallCols.length], houseRoofCols[ang % houseRoofCols.length]);
+    const h2 = createHouse(rx + 5, rz + 4, -a + Math.PI / 2, houseWallCols[(ang + 2) % houseWallCols.length], houseRoofCols[(ang + 1) % houseRoofCols.length]);
+    cityGrp.add(h1);
+    cityGrp.add(h2);
+  }
+}
+
+// ==================== 3D CITY CARS (AMBIENT TRAFFIC + HERO ARRIVAL CAR) ====================
+function createCityCar(bodyColor) {
+  const c = new THREE.Group();
+  const bodyMat = new THREE.MeshStandardMaterial({ color: bodyColor, metalness: 0.72, roughness: 0.24 });
+  const glassMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.9, roughness: 0.1 });
+  const wheelMat = new THREE.MeshStandardMaterial({ color: 0x0b0f19, roughness: 0.85 });
+  const headMat = new THREE.MeshBasicMaterial({ color: 0xfef9c3 });
+  const tailMat = new THREE.MeshBasicMaterial({ color: 0xf43f5e });
+
+  const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.68, 4.4), bodyMat);
+  chassis.position.y = 0.62; chassis.castShadow = true; c.add(chassis);
+  const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.62, 2.35), glassMat);
+  cabin.position.set(0, 1.24, -0.25); cabin.castShadow = true; c.add(cabin);
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.08, 2.15), bodyMat);
+  roof.position.set(0, 1.56, -0.25); c.add(roof);
+
+  [[-1.08, 1.32], [1.08, 1.32], [-1.08, -1.32], [1.08, -1.32]].forEach(([wx, wz]) => {
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.28, 12), wheelMat);
+    w.rotation.z = Math.PI / 2;
+    w.position.set(wx, 0.36, wz);
+    c.add(w);
+  });
+  [-0.72, 0.72].forEach(lx => {
+    const hl = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.16, 0.08), headMat);
+    hl.position.set(lx, 0.72, 2.22); c.add(hl);
+    const tl = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.16, 0.08), tailMat);
+    tl.position.set(lx, 0.72, -2.22); c.add(tl);
+  });
+  return c;
+}
+
+// Ambient wandering city cars on strictly separated, non-colliding lanes
+const trafficCars = [];
+const trafficColors = [0x0ea5e9, 0xec4899, 0x10b981, 0xf59e0b, 0x6366f1, 0xf43f5e];
+// Outer lane (counter-clockwise) vs Inner lane (clockwise) — wide 7m lane separation so cars NEVER collide
+const ringRouteOuter = [[-63.5, 39.2], [63.5, 39.2], [63.5, -51.2], [-63.5, -51.2]];
+const ringRouteInner = [[56.5, -44.8], [-56.5, -44.8], [-56.5, 32.8], [56.5, 32.8]];
+const startConfigs = [
+  { route: ringRouteOuter, wp: 0, x: -30, z: 39.2, next: 1 },
+  { route: ringRouteOuter, wp: 1, x:  63.5, z: 10.0, next: 2 },
+  { route: ringRouteOuter, wp: 2, x:  25, z: -51.2, next: 3 },
+  { route: ringRouteInner, wp: 0, x:  30, z: -44.8, next: 1 },
+  { route: ringRouteInner, wp: 1, x: -56.5, z: -15.0, next: 2 },
+  { route: ringRouteInner, wp: 2, x:  40, z: 32.8, next: 3 }
+];
+startConfigs.forEach((cfg, i) => {
+  const car = createCityCar(trafficColors[i % trafficColors.length]);
+  car.position.set(cfg.x, 0.05, cfg.z);
+  cityGrp.add(car);
+  // Uniform lane speed per ring prevents rear-ending/colliding
+  const speed = cfg.route === ringRouteOuter ? 14.0 : 12.0;
+  trafficCars.push({ mesh: car, route: cfg.route, wpIdx: cfg.next, speed });
+});
+
+// ==================== HERO VEHICLE: 3D FORD F-150 RAPTOR PICKUP TRUCK ====================
+function makeRaptorGrilleTex() {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 192;
+  const g = c.getContext("2d");
+  // Matte black honeycomb grille background
+  g.fillStyle = "#0b0e11"; g.fillRect(0, 0, 512, 192);
+  g.strokeStyle = "#1e242b"; g.lineWidth = 4;
+  for (let y = 16; y < 192; y += 22) {
+    for (let x = 8; x < 512; x += 28) {
+      g.strokeRect(x, y, 22, 14);
+    }
+  }
+  // Bold dark-gunmetal "FORD" block lettering across the grille
+  g.font = "900 108px 'Space Grotesk', 'Arial Black', sans-serif";
+  g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 10; g.strokeStyle = "#050709";
+  g.strokeText("FORD", 256, 102);
+  g.fillStyle = "#4b5563";
+  g.fillText("FORD", 256, 102);
+  const t = new THREE.CanvasTexture(c);
+  t.anisotropy = maxAniso;
+  return t;
+}
+
+function createFordRaptor() {
+  const r = new THREE.Group();
+  // Dark metallic olive-grey paint matching the attached Raptor
+  const bodyMat   = new THREE.MeshStandardMaterial({ color: 0x2f3c37, metalness: 0.62, roughness: 0.30 });
+  const trimMat   = new THREE.MeshStandardMaterial({ color: 0x111518, metalness: 0.35, roughness: 0.72 });
+  const skidMat   = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.78, roughness: 0.32 });
+  const glassMat  = new THREE.MeshStandardMaterial({ color: 0x0b1622, metalness: 0.92, roughness: 0.12 });
+  const tireMat   = new THREE.MeshStandardMaterial({ color: 0x0c0e12, roughness: 0.92, metalness: 0.05 });
+  const rimMat    = new THREE.MeshStandardMaterial({ color: 0x1e242b, metalness: 0.75, roughness: 0.32 });
+  const amberMat  = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
+  const headMat   = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+  const tailMat   = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+
+  // Underbody lifted chassis frame
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.36, 5.65), trimMat);
+  frame.position.set(0, 0.88, 0); frame.castShadow = true; r.add(frame);
+
+  // Main wide pickup body (lower beltline)
+  const lowerBody = new THREE.Mesh(new THREE.BoxGeometry(2.68, 0.86, 5.75), bodyMat);
+  lowerBody.position.set(0, 1.42, 0.0); lowerBody.castShadow = true; r.add(lowerBody);
+
+  // Flared wide-body fender arches
+  [[-1.34, 1.82], [1.34, 1.82], [-1.34, -1.85], [1.34, -1.85]].forEach(([fx, fz]) => {
+    const flare = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.56, 1.38), trimMat);
+    flare.position.set(fx, 1.24, fz); flare.castShadow = true; r.add(flare);
+  });
+
+  // Sculpted hood + raised Raptor hood bulge/vent
+  const hood = new THREE.Mesh(new THREE.BoxGeometry(2.58, 0.24, 1.95), bodyMat);
+  hood.position.set(0, 1.88, 1.88); hood.castShadow = true; r.add(hood);
+  const hoodScoop = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.14, 1.15), trimMat);
+  hoodScoop.position.set(0, 2.02, 1.72); r.add(hoodScoop);
+
+  // Crew Cab (4-door spacious cabin)
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(2.46, 1.02, 2.48), bodyMat);
+  cab.position.set(0, 2.34, 0.02); cab.castShadow = true; r.add(cab);
+  const cabRoof = new THREE.Mesh(new THREE.BoxGeometry(2.38, 0.12, 2.36), bodyMat);
+  cabRoof.position.set(0, 2.86, 0.0); r.add(cabRoof);
+
+  // Windshield & rear/side tinted glass
+  const windshield = new THREE.Mesh(new THREE.PlaneGeometry(2.26, 0.88), glassMat);
+  windshield.position.set(0, 2.36, 1.27); windshield.rotation.x = -0.24; r.add(windshield);
+  const rearWin = new THREE.Mesh(new THREE.PlaneGeometry(2.22, 0.78), glassMat);
+  rearWin.position.set(0, 2.38, -1.23); rearWin.rotation.y = Math.PI; r.add(rearWin);
+  [-1.24, 1.24].forEach(sx => {
+    const sideGlass = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.68, 2.02), glassMat);
+    sideGlass.position.set(sx, 2.36, 0.02); r.add(sideGlass);
+  });
+
+  // Open Rear Pickup Truck Bed (side walls + bed liner)
+  const bedFloor = new THREE.Mesh(new THREE.BoxGeometry(2.26, 0.16, 1.72), trimMat);
+  bedFloor.position.set(0, 1.48, -2.02); r.add(bedFloor);
+  [-1.24, 1.24].forEach(bx => {
+    const bedWall = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.56, 1.76), bodyMat);
+    bedWall.position.set(bx, 1.88, -2.02); bedWall.castShadow = true; r.add(bedWall);
+  });
+  const tailgate = new THREE.Mesh(new THREE.BoxGeometry(2.58, 0.76, 0.18), bodyMat);
+  tailgate.position.set(0, 1.78, -2.86); tailgate.castShadow = true; r.add(tailgate);
+
+  // Heavy-duty black front bumper + silver/aluminum skid plate bash guard
+  const frontBumper = new THREE.Mesh(new THREE.BoxGeometry(2.74, 0.36, 0.42), trimMat);
+  frontBumper.position.set(0, 1.04, 2.86); frontBumper.castShadow = true; r.add(frontBumper);
+  const skidPlate = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.44, 0.46), skidMat);
+  skidPlate.position.set(0, 0.88, 2.82); skidPlate.rotation.x = 0.28; r.add(skidPlate);
+
+  // Crisp "FORD" Front Grille
+  const grille = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.88, 0.68),
+    new THREE.MeshBasicMaterial({ map: makeRaptorGrilleTex() })
+  );
+  grille.position.set(0, 1.54, 2.91); r.add(grille);
+
+  // Iconic 3 Amber Raptor Grille Marker Lights
+  [-0.36, 0, 0.36].forEach(ax => {
+    const mk = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.06, 0.08), amberMat);
+    mk.position.set(ax, 1.91, 2.92); r.add(mk);
+  });
+
+  // C-clamp amber DRL + bright white LED headlights & bumper fog lights
+  [-1.08, 1.08].forEach(lx => {
+    const hl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.34, 0.10), headMat);
+    hl.position.set(lx, 1.52, 2.90); r.add(hl);
+    const drlV = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.48, 0.12), amberMat);
+    drlV.position.set(lx + (lx < 0 ? -0.18 : 0.18), 1.54, 2.91); r.add(drlV);
+    const drlH = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 0.12), amberMat);
+    drlH.position.set(lx, 1.78, 2.91); r.add(drlH);
+    // Bumper fog lights
+    const fog = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.12, 0.10), headMat);
+    fog.position.set(lx * 1.05, 1.04, 3.06); r.add(fog);
+    // Side amber fender marker
+    const fMk = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.18, 0.10), amberMat);
+    fMk.position.set(lx < 0 ? -1.46 : 1.46, 1.24, 2.38); r.add(fMk);
+    // Rear taillights
+    const tl = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.46, 0.08), tailMat);
+    tl.position.set(lx, 1.62, -2.96); r.add(tl);
+  });
+
+  // Side wing mirrors & running boards
+  [-1.48, 1.48].forEach(mx => {
+    const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.24, 0.24), trimMat);
+    mirror.position.set(mx, 2.08, 0.96); r.add(mirror);
+    const step = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.10, 2.35), trimMat);
+    step.position.set(mx < 0 ? -1.38 : 1.38, 0.80, 0.02); r.add(step);
+  });
+
+  // Radio whip antenna on front-right fender
+  const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 1.45, 6), trimMat);
+  antenna.position.set(-1.12, 2.66, 1.55); r.add(antenna);
+
+  // 4 Massive All-Terrain Off-Road Tires with dark beadlock rims
+  [[-1.32, 1.82], [1.32, 1.82], [-1.32, -1.85], [1.32, -1.85]].forEach(([wx, wz]) => {
+    const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.66, 0.46, 18), tireMat);
+    wheel.rotation.z = Math.PI / 2;
+    wheel.position.set(wx, 0.66, wz);
+    wheel.castShadow = true;
+    r.add(wheel);
+
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.48, 12), rimMat);
+    rim.rotation.z = Math.PI / 2;
+    rim.position.set(wx, 0.66, wz);
+    r.add(rim);
+  });
+
+  return r;
+}
+
+// Hero Arrival Vehicle: Ford F-150 Raptor (dedicated center boulevard lane)
+const heroCar = createFordRaptor();
+heroCar.position.set(-48, 0.05, 36.0);
+heroCar.rotation.y = Math.PI / 2;
+cityGrp.add(heroCar);
+
+// Create companion characters: 1 Boy + 1 Girl (the main trainee charGrp is Boy #1)
+function createArrivalPerson(shirtHex, hairHex, isGirl) {
+  const p = new THREE.Group();
+  const sMat = new THREE.MeshStandardMaterial({ color: shirtHex, roughness: 0.45 });
+  const hMat = new THREE.MeshStandardMaterial({ color: hairHex, roughness: 0.6 });
+  const skMat = new THREE.MeshStandardMaterial({ color: 0xe6bc9e, roughness: 0.55 });
+  const pMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
+  [-0.16, 0.16].forEach(lx => {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.86, 0.22), pMat);
+    leg.position.set(lx, 0.45, 0); leg.castShadow = true; p.add(leg);
+  });
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.82, 0.30), sMat);
+  torso.position.y = 1.32; torso.castShadow = true; p.add(torso);
+  if (isGirl) {
+    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.38, 0.42, 12), new THREE.MeshStandardMaterial({ color: 0xbe185d, roughness: 0.55 }));
+    skirt.position.y = 0.82; p.add(skirt);
+  }
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.38, 0.36), skMat);
+  head.position.y = 1.94; head.castShadow = true; p.add(head);
+  if (isGirl) {
+    // 3D Hijab: frames the face cleanly with crown & side wraps pushed BACK so eyes/face are completely visible
+    const hijabMat = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.62, metalness: 0.04 });
+    // Top & back head wrap (positioned slightly back on -Z so it never covers the forehead/eyes)
+    const hijabCap = new THREE.Mesh(new THREE.SphereGeometry(0.23, 16, 16), hijabMat);
+    hijabCap.scale.set(1.06, 1.06, 1.02);
+    hijabCap.position.set(0, 2.02, -0.10); hijabCap.castShadow = true; p.add(hijabCap);
+    // Top headband rim above eyes
+    const hijabTop = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.10, 0.28), hijabMat);
+    hijabTop.position.set(0, 2.14, -0.02); p.add(hijabTop);
+    // Draped shoulder shawl covering neck & upper torso
+    const shawl = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.40, 0.50, 16), hijabMat);
+    shawl.position.set(0, 1.64, -0.01); shawl.castShadow = true; p.add(shawl);
+    // Modest front drape fold below chin
+    const drape = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.34, 0.10), hijabMat);
+    drape.position.set(0, 1.54, 0.15); p.add(drape);
+    // Side framing wraps kept on the outer sides of the cheeks (-Z offset)
+    [-0.195, 0.195].forEach(hx => {
+      const side = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.34, 0.18), hijabMat);
+      side.position.set(hx, 1.92, -0.04); p.add(side);
+    });
+    // Clear visible eyes on the girl's face
+    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
+    [-0.08, 0.08].forEach(ex => {
+      const eye = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.055, 0.03), eyeMat);
+      eye.position.set(ex, 1.97, 0.185); p.add(eye);
+    });
+  } else {
+    const hair = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.16, 0.42), hMat);
+    hair.position.set(0, 2.12, 0); p.add(hair);
+    // Well-trimmed beard + mustache + sideburns for boy2
+    const beardMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.72 });
+    const chinBeard = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.14, 0.10), beardMat);
+    chinBeard.position.set(0, 1.81, 0.16); p.add(chinBeard);
+    const mustache = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.045, 0.06), beardMat);
+    mustache.position.set(0, 1.88, 0.19); p.add(mustache);
+    [-0.175, 0.175].forEach(bx => {
+      const sideburn = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.18, 0.22), beardMat);
+      sideburn.position.set(bx, 1.89, 0.06); p.add(sideburn);
+    });
+  }
+  [-0.38, 0.38].forEach(ax => {
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.64, 0.17), sMat);
+    arm.position.set(ax, 1.34, 0); p.add(arm);
+  });
+  p.visible = false;
+  return p;
+}
+
+function makeFloatingNameTag(name, accent) {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 128;
+  const g = c.getContext("2d");
+  g.clearRect(0, 0, 512, 128);
+  // Rounded dark pill background
+  g.fillStyle = "rgba(8, 12, 26, 0.88)";
+  g.strokeStyle = accent;
+  g.lineWidth = 6;
+  const x = 18, y = 18, w = 476, h = 92, r = 46;
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+  g.fill();
+  g.stroke();
+  g.font = "bold 46px 'Space Grotesk', 'Segoe UI', sans-serif";
+  g.fillStyle = "#f8fafc";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText(name, 256, 65);
+  const t = new THREE.CanvasTexture(c);
+  t.anisotropy = maxAniso;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false }));
+  sp.scale.set(2.35, 0.59, 1);
+  return sp;
+}
+
+const boy2Grp = createArrivalPerson(0x3b82f6, 0x0f172a, false);
+const boy2Tag = makeFloatingNameTag('Moaz Shafie', '#3b82f6'); boy2Tag.position.set(0, 2.75, 0); boy2Grp.add(boy2Tag);
+const girlGrp = createArrivalPerson(0xec4899, 0x3b1e08, true);
+const girlTag = makeFloatingNameTag('Sahrish Batool', '#ec4899'); girlTag.position.set(0, 2.75, 0); girlGrp.add(girlTag);
+bldgGrp.add(boy2Grp);
+bldgGrp.add(girlGrp);
+
+let arrivalPhase = "idle"; // "drive" -> "walk" -> "done"
+let arrivalTimer = 0;
+let cityViewActive = false;
+let cityDroneActive = false;
+let farewellPhase = "idle"; // "walk_gather" -> "riyan_speak" -> "team_reply" -> "walk_car" -> "drive_away" -> "done"
+let farewellTimer = 0;
+
+const outerGround = new THREE.Mesh(
+  new THREE.PlaneGeometry(360, 360),
+  new THREE.MeshStandardMaterial({ color: 0x090d1a, roughness: 0.88, metalness: 0.12 })
+);
+outerGround.rotation.x = -Math.PI / 2; outerGround.position.y = -0.05; outerGround.receiveShadow = true;
+bldgGrp.add(outerGround);
+
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(114, 90),
+  new THREE.MeshStandardMaterial({ map: makeTileFloorTex(), color: 0xffffff, roughness: 0.28, metalness: 0.62 })
+);
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; bldgGrp.add(floor);
+
+// Central Lobby Hub Ring
+const lobbyPad = new THREE.Mesh(
+  new THREE.CylinderGeometry(4.6, 5.0, 0.12, 48),
+  new THREE.MeshStandardMaterial({ color: 0x131930, roughness: 0.3, metalness: 0.7 })
+);
+lobbyPad.position.set(0, 0.06, 16.5); lobbyPad.receiveShadow = true; bldgGrp.add(lobbyPad);
+const lobbyRing = new THREE.Mesh(
+  new THREE.TorusGeometry(4.65, 0.08, 12, 64),
+  new THREE.MeshBasicMaterial({ color: 0x22d3ee })
+);
+lobbyRing.rotation.x = Math.PI / 2; lobbyRing.position.set(0, 0.14, 16.5); bldgGrp.add(lobbyRing);
+
+// Ambient glowing cyber dust particles floating in the campus air
+const dustGeo = new THREE.BufferGeometry();
+const dustPts = [];
+for (let i = 0; i < 420; i++) {
+  dustPts.push((Math.random() - 0.5) * 76, 0.6 + Math.random() * 14, (Math.random() - 0.5) * 60);
+}
+dustGeo.setAttribute("position", new THREE.Float32BufferAttribute(dustPts, 3));
+const cyberDust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.16, transparent: true, opacity: 0.45 }));
+bldgGrp.add(cyberDust);
+
+// Sleek illuminated walkway bollards framing the Data Center concourse
+const bollardMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.85, roughness: 0.25 });
+[[-15.5, 9.5], [15.5, 9.5], [-15.5, -5.8], [15.5, -5.8], [-6.2, -7.2], [6.2, -7.2]].forEach(([bx, bz]) => {
+  const bPost = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 1.15, 12), bollardMat);
+  bPost.position.set(bx, 0.57, bz); bPost.castShadow = true; bldgGrp.add(bPost);
+  const bCap = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.16, 12), new THREE.MeshBasicMaterial({ color: 0x22d3ee }));
+  bCap.position.set(bx, 1.18, bz); bldgGrp.add(bCap);
+});
+
+// Glowing Walkway Spine
+[[-4, 14, -4, 6], [4, 14, 4, 6]].forEach(([x1, z1, x2, z2]) => {
+  const strip = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.04, 10), new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.55 }));
+  strip.position.set(x1, 0.03, (z1 + z2) / 2); bldgGrp.add(strip);
+});
+
+const lampLights = [];
+const poleMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.82, roughness: 0.28 });
+const bulbMat = new THREE.MeshBasicMaterial({ color: 0xfef3c7 });
+[[-36, 18], [36, 18], [-36, 0], [36, 0], [-36, -24], [36, -24], [-18, 22], [18, 22]].forEach(([lx, lz]) => {
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.18, 7.6, 12), poleMat);
+  pole.position.set(lx, 3.8, lz); pole.castShadow = true; bldgGrp.add(pole);
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.12, 0.16), poleMat);
+  arm.position.set(lx + (lx < 0 ? 0.65 : -0.65), 7.55, lz); bldgGrp.add(arm);
+  const bulb = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.08, 0.28), bulbMat);
+  bulb.position.set(lx + (lx < 0 ? 1.05 : -1.05), 7.48, lz); bldgGrp.add(bulb);
+  const pl = new THREE.PointLight(0xfde68a, 0.72, 24);
+  pl.position.set(lx + (lx < 0 ? 1.05 : -1.05), 6.9, lz); bldgGrp.add(pl);
+  lampLights.push(pl);
+});
+
+const pillarMat = new THREE.MeshStandardMaterial({ color: 0x141029, metalness: 0.8, roughness: 0.25 });
+[[-38, -28], [-38, 24], [38, -28], [38, 24], [0, -34]].forEach(([px, pz]) => {
+  const p = new THREE.Mesh(new THREE.BoxGeometry(1.5, 10.2, 1.5), pillarMat);
+  p.position.set(px, 5.1, pz); p.castShadow = true; bldgGrp.add(p);
+  const strip = new THREE.Mesh(new THREE.BoxGeometry(1.58, 0.16, 1.58), new THREE.MeshBasicMaterial({ color: 0x7c3aed }));
+  strip.position.set(px, 8.2, pz); bldgGrp.add(strip);
+});
+
+const colliders = [];
+function addCollider(minX, maxX, minZ, maxZ) {
+  colliders.push({ type: "aabb", minX, maxX, minZ, maxZ });
+}
+function addOBBCollider(cx, cz, hx, hz, rotY) {
+  colliders.push({ type: "obb", cx, cz, hx, hz, cos: Math.cos(rotY), sin: Math.sin(rotY) });
+}
+const wallTex = makeWallPanelTex();
+// ==================== PROFESSIONAL PERIMETER BOUNDARY WALL & SECURITY GATE ====================
+const perimGrp = new THREE.Group();
+bldgGrp.add(perimGrp);
+
+const pWallMat = new THREE.MeshStandardMaterial({ map: wallTex, color: 0x334155, roughness: 0.38, metalness: 0.62 });
+const pBaseMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.45, metalness: 0.75 });
+const pCapMat  = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.28, metalness: 0.82 });
+const pGlassMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.16, roughness: 0.1, metalness: 0.9 });
+const pCyanMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
+const pPurpMat = new THREE.MeshBasicMaterial({ color: 0xa855f7 });
+
+function buildWallSegment(x, z, len, rotY = 0) {
+  const seg = new THREE.Group();
+  seg.position.set(x, 0, z);
+  seg.rotation.y = rotY;
+  // Lower concrete/steel security base
+  const base = new THREE.Mesh(new THREE.BoxGeometry(len, 1.35, 0.85), pBaseMat);
+  base.position.y = 0.675; base.castShadow = true; base.receiveShadow = true; seg.add(base);
+  // Main armored wall panel
+  const mid = new THREE.Mesh(new THREE.BoxGeometry(len - 0.1, 2.35, 0.56), pWallMat);
+  mid.position.y = 2.52; mid.castShadow = true; mid.receiveShadow = true; seg.add(mid);
+  // Top security glass parapet + cyan light trim
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(len - 0.2, 1.1, 0.14), pGlassMat);
+  glass.position.y = 4.25; seg.add(glass);
+  const cap = new THREE.Mesh(new THREE.BoxGeometry(len, 0.24, 0.72), pCapMat);
+  cap.position.y = 3.72; seg.add(cap);
+  const led = new THREE.Mesh(new THREE.BoxGeometry(len, 0.08, 0.78), pCyanMat);
+  led.position.y = 3.86; seg.add(led);
+  const topRail = new THREE.Mesh(new THREE.BoxGeometry(len, 0.14, 0.26), pCapMat);
+  topRail.position.y = 4.84; seg.add(topRail);
+  perimGrp.add(seg);
+
+  // Register exact collision boundary
+  const hx = Math.abs(Math.cos(rotY)) > 0.5 ? len / 2 : 0.55;
+  const hz = Math.abs(Math.cos(rotY)) > 0.5 ? 0.55 : len / 2;
+  addCollider(x - hx, x + hx, z - hz, z + hz);
+}
+
+// Perimeter coordinates enclosing all 3 Data Centers & 5 AI Model Training Rooms
+const PX = 45.5, PZ_BACK = -35.5, PZ_FRONT = 25.5;
+const totalW = PX * 2;           // 91m wide
+const totalD = PZ_FRONT - PZ_BACK; // 61m deep
+const midZ = (PZ_FRONT + PZ_BACK) / 2;
+
+// Back wall (behind Room 3)
+buildWallSegment(0, PZ_BACK, totalW, 0);
+// Left & Right perimeter walls
+buildWallSegment(-PX, midZ, totalD, Math.PI / 2);
+buildWallSegment( PX, midZ, totalD, Math.PI / 2);
+
+// Front wall with grand 16m-wide entrance archway opening in center
+const gateGap = 16.0;
+const frontSegLen = (totalW - gateGap) / 2; // 37.5m each
+buildWallSegment(-(gateGap / 2 + frontSegLen / 2), PZ_FRONT, frontSegLen, 0);
+buildWallSegment( (gateGap / 2 + frontSegLen / 2), PZ_FRONT, frontSegLen, 0);
+
+// 4 Corner Security Watch Pylons
+[[-PX, PZ_BACK], [PX, PZ_BACK], [-PX, PZ_FRONT], [PX, PZ_FRONT]].forEach(([cx, cz]) => {
+  const tower = new THREE.Mesh(new THREE.BoxGeometry(2.8, 7.6, 2.8), pBaseMat);
+  tower.position.set(cx, 3.8, cz); tower.castShadow = true; perimGrp.add(tower);
+  const band1 = new THREE.Mesh(new THREE.BoxGeometry(2.96, 0.22, 2.96), pPurpMat);
+  band1.position.set(cx, 5.4, cz); perimGrp.add(band1);
+  const band2 = new THREE.Mesh(new THREE.BoxGeometry(2.96, 0.18, 2.96), pCyanMat);
+  band2.position.set(cx, 7.2, cz); perimGrp.add(band2);
+  const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.45, 16, 16), pCyanMat);
+  beacon.position.set(cx, 8.15, cz); perimGrp.add(beacon);
+});
+
+// Repeating structural buttress columns along perimeter walls
+for (let x = -36; x <= 36; x += 12) {
+  const bp = new THREE.Mesh(new THREE.BoxGeometry(1.15, 5.2, 1.25), pBaseMat);
+  bp.position.set(x, 2.6, PZ_BACK); perimGrp.add(bp);
+  if (Math.abs(x) > gateGap / 2 + 2) {
+    const fp = new THREE.Mesh(new THREE.BoxGeometry(1.15, 5.2, 1.25), pBaseMat);
+    fp.position.set(x, 2.6, PZ_FRONT); perimGrp.add(fp);
+  }
+}
+for (let z = -26; z <= 16; z += 14) {
+  [-PX, PX].forEach(sx => {
+    const sp = new THREE.Mesh(new THREE.BoxGeometry(1.25, 5.2, 1.15), pBaseMat);
+    sp.position.set(sx, 2.6, z); perimGrp.add(sp);
+  });
+}
+
+// Grand Front Entrance Portal Archway framing the Cyber Center
+[-gateGap / 2, gateGap / 2].forEach((gx, idx) => {
+  const gPillar = new THREE.Mesh(new THREE.BoxGeometry(2.2, 8.6, 2.2), pBaseMat);
+  gPillar.position.set(gx, 4.3, PZ_FRONT); gPillar.castShadow = true; perimGrp.add(gPillar);
+  const gTrim = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.24, 2.35), idx === 0 ? pPurpMat : pCyanMat);
+  gTrim.position.set(gx, 7.6, PZ_FRONT); perimGrp.add(gTrim);
+});
+const gBridge = new THREE.Mesh(new THREE.BoxGeometry(gateGap + 2.4, 1.75, 1.85), pBaseMat);
+gBridge.position.set(0, 8.45, PZ_FRONT); gBridge.castShadow = true; perimGrp.add(gBridge);
+const gSign = new THREE.Mesh(
+  new THREE.PlaneGeometry(gateGap + 0.6, 1.48),
+  new THREE.MeshBasicMaterial({ map: makeCrispSign("CYBER TRAINING CENTER", "DATA CENTERS  •  AI MODEL LABS", "#22d3ee"), side: THREE.DoubleSide })
+);
+gSign.position.set(0, 8.45, PZ_FRONT + 0.96); perimGrp.add(gSign);
+const gSignBack = gSign.clone();
+gSignBack.position.set(0, 8.45, PZ_FRONT - 0.96); perimGrp.add(gSignBack);
+
+// Heavy-Duty Architectural Steel & Brushed Aluminum Security Gate Assembly
+const frontGateGrp = new THREE.Group();
+frontGateGrp.position.set(0, 0, PZ_FRONT);
+perimGrp.add(frontGateGrp);
+
+// Realistic metallic materials
+const brushedAlumMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.90, roughness: 0.24 });
+const darkSteelMat   = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.88, roughness: 0.30 });
+const gunmetalMat    = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.86, roughness: 0.28 });
+const hazardYellowMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+const hazardBlackMat  = new THREE.MeshBasicMaterial({ color: 0x090d16 });
+const gateBeaconRed   = new THREE.MeshBasicMaterial({ color: 0xf43f5e });
+const gateBeaconGreen = new THREE.MeshBasicMaterial({ color: 0x34d399 });
+const concreteMat     = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.78, metalness: 0.12 });
+
+// Recessed steel sliding track & drainage grating embedded across the entrance apron
+const apron = new THREE.Mesh(new THREE.BoxGeometry(gateGap + 1.4, 0.06, 4.6), new THREE.MeshStandardMaterial({ color: 0x0b1120, roughness: 0.65, metalness: 0.45 }));
+apron.position.set(0, 0.03, 0); frontGateGrp.add(apron);
+
+const steelTrack = new THREE.Mesh(new THREE.BoxGeometry(gateGap + 12.0, 0.08, 0.34), brushedAlumMat);
+steelTrack.position.set(0, 0.04, 0); frontGateGrp.add(steelTrack);
+
+// Twin Concrete/Aluminum Center Lane Island separating Entry & Exit lanes
+const island = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.22, 4.2), concreteMat);
+island.position.set(0, 0.11, 0.8); island.castShadow = true; frontGateGrp.add(island);
+const islandTrim = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.06, 4.26), brushedAlumMat);
+islandTrim.position.set(0, 0.23, 0.8); frontGateGrp.add(islandTrim);
+
+// Heavy-Duty Sliding Steel & Aluminum Security Gate Leaf
+function makeSecurityGateLeaf(isLeft) {
+  const leaf = new THREE.Group();
+  const w = 7.2, h = 5.6;
+
+  // Thick structural dark-steel outer frame
+  const botBeam = new THREE.Mesh(new THREE.BoxGeometry(w, 0.36, 0.34), darkSteelMat);
+  botBeam.position.set(0, 0.30, 0); botBeam.castShadow = true; leaf.add(botBeam);
+
+  const topBeam = new THREE.Mesh(new THREE.BoxGeometry(w, 0.28, 0.32), darkSteelMat);
+  topBeam.position.set(0, h - 0.14, 0); topBeam.castShadow = true; leaf.add(topBeam);
+
+  const midBeam = new THREE.Mesh(new THREE.BoxGeometry(w, 0.20, 0.26), gunmetalMat);
+  midBeam.position.set(0, h * 0.44, 0); leaf.add(midBeam);
+
+  const lowSolidPlate = new THREE.Mesh(new THREE.BoxGeometry(w - 0.2, 1.35, 0.16), gunmetalMat);
+  lowSolidPlate.position.set(0, 1.05, 0); leaf.add(lowSolidPlate);
+
+  // Horizontal brushed-aluminum security louver slats on lower plate
+  for (let ly = 0.65; ly <= 1.55; ly += 0.22) {
+    const slat = new THREE.Mesh(new THREE.BoxGeometry(w - 0.35, 0.06, 0.22), brushedAlumMat);
+    slat.position.set(0, ly, 0); leaf.add(slat);
+  }
+
+  // Heavy side stiles
+  [-w / 2 + 0.14, w / 2 - 0.14].forEach(sx => {
+    const stile = new THREE.Mesh(new THREE.BoxGeometry(0.28, h, 0.34), darkSteelMat);
+    stile.position.set(sx, h / 2, 0); stile.castShadow = true; leaf.add(stile);
+  });
+
+  // Diagonal steel cross-bracing on outer bay for industrial rigidity
+  const brace = new THREE.Mesh(new THREE.BoxGeometry(0.10, 4.1, 0.10), brushedAlumMat);
+  brace.position.set(isLeft ? -w * 0.22 : w * 0.22, h * 0.62, 0);
+  brace.rotation.z = isLeft ? 0.62 : -0.62;
+  leaf.add(brace);
+
+  // Dense vertical brushed-aluminum security pickets with spear-tip finials
+  for (let x = -w / 2 + 0.42; x <= w / 2 - 0.42; x += 0.36) {
+    const picket = new THREE.Mesh(new THREE.BoxGeometry(0.085, h - 1.55, 0.085), brushedAlumMat);
+    picket.position.set(x, 1.55 + (h - 1.55) / 2, 0); picket.castShadow = true; leaf.add(picket);
+
+    const spear = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.26, 4), brushedAlumMat);
+    spear.position.set(x, h + 0.12, 0); spear.rotation.y = Math.PI / 4; leaf.add(spear);
+  }
+
+  // Bottom roller carriage wheels riding on the recessed steel track
+  [-w * 0.32, w * 0.32].forEach(wx => {
+    const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.18, 16), brushedAlumMat);
+    wheel.rotation.x = Math.PI / 2; wheel.position.set(wx, 0.14, 0); leaf.add(wheel);
+  });
+
+  // Subtle vertical aluminum/neon leading edge
+  const leadEdge = new THREE.Mesh(new THREE.BoxGeometry(0.09, h - 0.2, 0.36), isLeft ? pPurpMat : pCyanMat);
+  leadEdge.position.set(isLeft ? w / 2 - 0.04 : -w / 2 + 0.04, h / 2, 0); leaf.add(leadEdge);
+
+  return leaf;
+}
+
+const frontGateL = makeSecurityGateLeaf(true);
+frontGateL.position.set(-11.4, 0, 0); // Slid open against left security wall
+frontGateGrp.add(frontGateL);
+
+const frontGateR = makeSecurityGateLeaf(false);
+frontGateR.position.set(11.4, 0, 0);  // Slid open against right security wall
+frontGateGrp.add(frontGateR);
+
+// Heavy-duty galvanized steel anti-ram bollards across the flanking apron
+[-6.4, -5.2, 5.2, 6.4, 0].forEach(bx => {
+  const bBase = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.22, 0.12, 16), darkSteelMat);
+  bBase.position.set(bx, 0.06, 2.5); frontGateGrp.add(bBase);
+  const bPost = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 1.05, 16), brushedAlumMat);
+  bPost.position.set(bx, 0.58, 2.5); bPost.castShadow = true; frontGateGrp.add(bPost);
+  const bBand = new THREE.Mesh(new THREE.CylinderGeometry(0.146, 0.146, 0.14, 16), hazardYellowMat);
+  bBand.position.set(bx, 0.92, 2.5); frontGateGrp.add(bBand);
+});
+
+// Dual Motorized Barrier Gate Pedestals with Striped Aluminum Boom Arms & Warning Beacons
+const gateBoomArms = [];
+const gateBeaconMats = [];
+[-4.2, 4.2].forEach((bx, i) => {
+  const ped = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.32, 0.68), darkSteelMat);
+  ped.position.set(bx, 0.66, 1.85); ped.castShadow = true; frontGateGrp.add(ped);
+  const pedTrim = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.10, 0.72), brushedAlumMat);
+  pedTrim.position.set(bx, 1.28, 1.85); frontGateGrp.add(pedTrim);
+
+  const lampMat = new THREE.MeshBasicMaterial({ color: 0x34d399 });
+  gateBeaconMats.push(lampMat);
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 12), lampMat);
+  lamp.position.set(bx, 1.44, 1.85); frontGateGrp.add(lamp);
+
+  // Raised striped aluminum boom arm
+  const armPivot = new THREE.Group();
+  armPivot.position.set(bx, 1.12, 1.85);
+  const armLen = 3.6;
+  for (let s = 0; s < 6; s++) {
+    const seg = new THREE.Mesh(
+      new THREE.BoxGeometry(armLen / 6, 0.13, 0.10),
+      s % 2 === 0 ? hazardYellowMat : hazardBlackMat
+    );
+    const offset = (s + 0.5) * (armLen / 6);
+    seg.position.set(i === 0 ? offset : -offset, 0, 0);
+    armPivot.add(seg);
+  }
+  armPivot.rotation.z = i === 0 ? 1.15 : -1.15; // Raised open for smooth entry
+  frontGateGrp.add(armPivot);
+  gateBoomArms.push(armPivot);
+});
+
+// Motorized Steel & Aluminum Guard Booth on the Right Flank
+const booth = new THREE.Mesh(new THREE.BoxGeometry(3.2, 3.4, 2.9), darkSteelMat);
+booth.position.set(11.6, 1.7, 2.25); booth.castShadow = true; frontGateGrp.add(booth);
+const boothClad = new THREE.Mesh(new THREE.BoxGeometry(3.28, 1.15, 2.98), brushedAlumMat);
+boothClad.position.set(11.6, 0.65, 2.25); frontGateGrp.add(boothClad);
+const boothGlass = new THREE.Mesh(
+  new THREE.BoxGeometry(3.26, 1.38, 2.96),
+  new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.28, roughness: 0.08, metalness: 0.92 })
+);
+boothGlass.position.set(11.6, 2.22, 2.25); frontGateGrp.add(boothGlass);
+const boothRoof = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.26, 3.4), gunmetalMat);
+boothRoof.position.set(11.6, 3.48, 2.25); frontGateGrp.add(boothRoof);
+const boothTrim = new THREE.Mesh(new THREE.BoxGeometry(3.76, 0.08, 3.46), pCyanMat);
+boothTrim.position.set(11.6, 3.60, 2.25); frontGateGrp.add(boothTrim);
+addCollider(11.6 - 1.65, 11.6 + 1.65, PZ_FRONT + 2.25 - 1.5, PZ_FRONT + 2.25 + 1.5);
+
+// Overhead CCTV Security Cameras mounted on the archway pillars
+[-gateGap / 2 + 1.15, gateGap / 2 - 1.15].forEach((cx, i) => {
+  const camBody = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.20, 0.52), brushedAlumMat);
+  camBody.position.set(cx, 6.2, 1.05);
+  camBody.rotation.y = i === 0 ? -0.35 : 0.35;
+  camBody.rotation.x = 0.25;
+  frontGateGrp.add(camBody);
+  const camLed = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), gateBeaconRed);
+  camLed.position.set(cx, 6.18, 1.32); frontGateGrp.add(camLed);
+});
+
+const dataCenters = [
+  { key: "ph", name: "DATA CENTER 1: PHISHING", sub: "11,256 Rows • 81 Features", x: -11.5, z: 2.5, color: 0x22d3ee, hexStr: "#22d3ee" },
+  { key: "ma", name: "DATA CENTER 2: MALWARE",  sub: "7,261 Apps • 215 Features", x: 0,     z: 2.5, color: 0xec4899, hexStr: "#ec4899" },
+  { key: "ids", name: "DATA CENTER 3: IDS2018", sub: "150,000 Flows • FTP/SSH",   x: 11.5,  z: 2.5, color: 0xa855f7, hexStr: "#a855f7" }
+];
+
+const dcCores = [];
+const dcPackets = [];
+
+dataCenters.forEach(dc => {
+  const grp = new THREE.Group();
+  grp.position.set(dc.x, 0, dc.z);
+  bldgGrp.add(grp);
+  addCollider(dc.x - 3.3, dc.x + 3.3, dc.z - 2.3, dc.z + 2.3);
+
+  // Raised multi-tier platform with beveled trim
+  const basePad = new THREE.Mesh(
+    new THREE.BoxGeometry(6.4, 0.24, 4.4),
+    new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35, metalness: 0.65 })
+  );
+  basePad.position.y = 0.12; basePad.receiveShadow = true; grp.add(basePad);
+
+  const upperPad = new THREE.Mesh(
+    new THREE.BoxGeometry(5.9, 0.18, 3.9),
+    new THREE.MeshStandardMaterial({ color: 0x16122c, roughness: 0.28, metalness: 0.7 })
+  );
+  upperPad.position.y = 0.32; upperPad.receiveShadow = true; grp.add(upperPad);
+
+  const rim = new THREE.Mesh(new THREE.BoxGeometry(6.05, 0.06, 4.05), new THREE.MeshBasicMaterial({ color: dc.color }));
+  rim.position.y = 0.41; grp.add(rim);
+
+  // Glass enclosure canopy framing
+  const canopyMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.85, roughness: 0.25 });
+  const canopyTop = new THREE.Mesh(new THREE.BoxGeometry(6.0, 0.22, 4.0), canopyMat);
+  canopyTop.position.set(0, 4.32, 0); grp.add(canopyTop);
+  const canopyTrim = new THREE.Mesh(new THREE.BoxGeometry(6.12, 0.07, 4.12), new THREE.MeshBasicMaterial({ color: dc.color }));
+  canopyTrim.position.set(0, 4.42, 0); grp.add(canopyTrim);
+
+  [[-2.85, -1.8], [2.85, -1.8], [-2.85, 1.8], [2.85, 1.8]].forEach(([px, pz]) => {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 4.0, 12), canopyMat);
+    post.position.set(px, 2.32, pz); grp.add(post);
+  });
+
+  // Translucent glass side panels
+  const glassMat = new THREE.MeshStandardMaterial({
+    color: dc.color, transparent: true, opacity: 0.10, roughness: 0.1, metalness: 0.9
+  });
+  [-2.86, 2.86].forEach(gx => {
+    const gPane = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 3.6), glassMat);
+    gPane.rotation.y = Math.PI / 2; gPane.position.set(gx, 2.3, 0); grp.add(gPane);
+  });
+
+  // Detailed server racks with textured fronts & cooling towers
+  const rackFrontTex = makeServerRackFrontTex(dc.hexStr);
+  const rackSideMat = new THREE.MeshStandardMaterial({ color: 0x0d1322, roughness: 0.32, metalness: 0.78 });
+  const rackFrontMat = new THREE.MeshStandardMaterial({
+    map: rackFrontTex, emissiveMap: rackFrontTex, emissive: new THREE.Color(dc.color), emissiveIntensity: 0.45,
+    roughness: 0.3, metalness: 0.7
+  });
+  const rackMats = [rackSideMat, rackSideMat, rackSideMat, rackSideMat, rackFrontMat, rackFrontMat];
+
+  [-1.85, 0, 1.85].forEach(rx => {
+    const rack = new THREE.Mesh(new THREE.BoxGeometry(1.22, 3.65, 1.35), rackMats);
+    rack.position.set(rx, 2.22, 0); rack.castShadow = true; rack.receiveShadow = true; grp.add(rack);
+  });
+
+  // Overhead holographic rotating core crystal
+  const coreGeo = new THREE.OctahedronGeometry(0.45, 0);
+  const coreMat = new THREE.MeshStandardMaterial({ color: dc.color, emissive: dc.color, emissiveIntensity: 0.85, roughness: 0.15, metalness: 0.5 });
+  const core = new THREE.Mesh(coreGeo, coreMat);
+  core.position.set(0, 5.15, 0); grp.add(core);
+  dcCores.push(core);
+
+  const coreRing = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.035, 10, 48), new THREE.MeshBasicMaterial({ color: dc.color }));
+  coreRing.position.set(0, 5.15, 0); coreRing.rotation.x = Math.PI / 2.6; grp.add(coreRing);
+
+  const dcSign = new THREE.Mesh(
+    new THREE.PlaneGeometry(6.0, 1.45),
+    new THREE.MeshBasicMaterial({ map: makeCrispSign(dc.name, dc.sub, dc.hexStr), side: THREE.DoubleSide })
+  );
+  dcSign.position.set(0, 6.25, 0); grp.add(dcSign);
+
+  const pL = new THREE.PointLight(dc.color, 1.9, 14); pL.position.set(0, 3.6, 1.4); grp.add(pL);
+});
+
+
+const roomWallMat = new THREE.MeshStandardMaterial({ map: wallTex, color: 0xffffff, roughness: 0.34, metalness: 0.52 });
+const roomFloorMat = new THREE.MeshStandardMaterial({ color: 0x0e1628, roughness: 0.24, metalness: 0.72 });
+const roomGlassMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.12, roughness: 0.08, metalness: 0.92 });
+const roomMeta = [];
+const roomHolos = [];
+
+ROOMS.slice(1).forEach((r, idx) => {
+  const grp = new THREE.Group();
+  grp.position.set(r.x, 0, r.z);
+  grp.rotation.y = r.rotY;
+  bldgGrp.add(grp);
+
+  const W = 12.4, D_LEN = 10.4, H = 5.6;
+  const rFloor = new THREE.Mesh(new THREE.BoxGeometry(W, 0.26, D_LEN), roomFloorMat);
+  rFloor.position.y = 0.13; rFloor.receiveShadow = true; grp.add(rFloor);
+
+  // Subtle floor border trim inside room
+  const fRim = new THREE.Mesh(new THREE.BoxGeometry(W - 0.6, 0.04, D_LEN - 0.6), new THREE.MeshBasicMaterial({ color: r.color, transparent: true, opacity: 0.22 }));
+  fRim.position.y = 0.27; grp.add(fRim);
+
+  // Architectural steel ceiling trusses + recessed neon strips
+  [-3.4, 0, 3.4].forEach(bz => {
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(W + 0.2, 0.34, 0.48), pillarMat);
+    beam.position.set(0, H + 0.12, bz); beam.castShadow = true; grp.add(beam);
+  });
+  const ceilLed = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.09, 0.22), new THREE.MeshBasicMaterial({ color: r.color }));
+  ceilLed.position.set(0, H - 0.04, 0); grp.add(ceilLed);
+
+  const backW = new THREE.Mesh(new THREE.BoxGeometry(W, H, 0.38), roomWallMat);
+  backW.position.set(0, H / 2, -D_LEN / 2); backW.receiveShadow = true; grp.add(backW);
+
+  // Side walls with glass observation window cutouts
+  [-W / 2, W / 2].forEach(sx => {
+    const wBottom = new THREE.Mesh(new THREE.BoxGeometry(0.36, 1.5, D_LEN), roomWallMat);
+    wBottom.position.set(sx, 0.75, 0); grp.add(wBottom);
+    const wTop = new THREE.Mesh(new THREE.BoxGeometry(0.36, 1.3, D_LEN), roomWallMat);
+    wTop.position.set(sx, H - 0.65, 0); grp.add(wTop);
+    const wGlass = new THREE.Mesh(new THREE.BoxGeometry(0.08, H - 2.8, D_LEN - 1.2), roomGlassMat);
+    wGlass.position.set(sx, 1.5 + (H - 2.8) / 2, 0); grp.add(wGlass);
+    // Corner mullions
+    [-D_LEN / 2 + 0.4, D_LEN / 2 - 0.4].forEach(mz => {
+      const mul = new THREE.Mesh(new THREE.BoxGeometry(0.42, H, 0.8), pillarMat);
+      mul.position.set(sx, H / 2, mz); grp.add(mul);
+    });
+  });
+
+  // Front portal wall with bold neon arch
+  const doorGap = 5.0, sideW = (W - doorGap) / 2;
+  const fL = new THREE.Mesh(new THREE.BoxGeometry(sideW, H, 0.38), roomWallMat);
+  fL.position.set(-(doorGap / 2 + sideW / 2), H / 2, D_LEN / 2); grp.add(fL);
+  const fR = new THREE.Mesh(new THREE.BoxGeometry(sideW, H, 0.38), roomWallMat);
+  fR.position.set(doorGap / 2 + sideW / 2, H / 2, D_LEN / 2); grp.add(fR);
+  const fTop = new THREE.Mesh(new THREE.BoxGeometry(doorGap, 1.25, 0.38), roomWallMat);
+  fTop.position.set(0, H - 0.625, D_LEN / 2); grp.add(fTop);
+
+  [-doorGap / 2, doorGap / 2].forEach(dx => {
+    const col = new THREE.Mesh(new THREE.BoxGeometry(0.38, H, 0.72), pillarMat);
+    col.position.set(dx, H / 2, D_LEN / 2); grp.add(col);
+    const colNeon = new THREE.Mesh(new THREE.BoxGeometry(0.08, H - 1.2, 0.08), new THREE.MeshBasicMaterial({ color: r.color }));
+    colNeon.position.set(dx + (dx < 0 ? 0.2 : -0.2), (H - 1.2) / 2, D_LEN / 2 + 0.36); grp.add(colNeon);
+  });
+  const trim = new THREE.Mesh(new THREE.BoxGeometry(doorGap + 0.36, 0.14, 0.5), new THREE.MeshBasicMaterial({ color: r.color }));
+  trim.position.set(0, H - 1.24, D_LEN / 2 + 0.06); grp.add(trim);
+
+  const toWorld = (lx, lz) => {
+    const cos = Math.cos(r.rotY), sin = Math.sin(r.rotY);
+    return new THREE.Vector3(r.x + lx * cos + lz * sin, 0, r.z - lx * sin + lz * cos);
+  };
+  const registerWallOBB = (lx, lz, hx, hz) => {
+    const wc = toWorld(lx, lz);
+    addOBBCollider(wc.x, wc.z, hx, hz, r.rotY);
+  };
+  // Exact oriented wall thicknesses (matching visual walls with small clearance margin)
+  registerWallOBB(0, -D_LEN / 2, W / 2, 0.24);                          // Back wall
+  registerWallOBB(-W / 2, 0, 0.24, D_LEN / 2);                          // Left wall
+  registerWallOBB(W / 2, 0, 0.24, D_LEN / 2);                           // Right wall
+  registerWallOBB(-(doorGap / 2 + sideW / 2), D_LEN / 2, sideW / 2, 0.24); // Front-left wall
+  registerWallOBB(doorGap / 2 + sideW / 2, D_LEN / 2, sideW / 2, 0.24);    // Front-right wall
+
+  const doorFront = toWorld(0, D_LEN / 2 + 2.6);
+  const doorInside = toWorld(0, D_LEN / 2 - 2.0);
+  const roomCenter = toWorld(0, 0.8);
+  roomMeta[r.id] = { doorFront, doorInside, roomCenter };
+
+  const guideGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0.04, 15.5), doorFront]);
+  bldgGrp.add(new THREE.Line(guideGeo, new THREE.LineBasicMaterial({ color: r.color, transparent: true, opacity: 0.48 })));
+
+  const signHex = "#" + r.color.toString(16).padStart(6, "0");
+  const outSign = new THREE.Mesh(
+    new THREE.PlaneGeometry(7.6, 1.65),
+    new THREE.MeshBasicMaterial({ map: makeCrispSign(`ROOM 0${idx + 1}: ${r.title.toUpperCase()}`, r.sub, signHex) })
+  );
+  outSign.position.set(0, H + 1.05, D_LEN / 2 + 0.24); grp.add(outSign);
+
+  const inBoard = new THREE.Mesh(
+    new THREE.PlaneGeometry(9.0, 2.2),
+    new THREE.MeshBasicMaterial({ map: makeCrispSign(r.title.toUpperCase(), "TRAINING ON 3 DATA CENTERS", signHex) })
+  );
+  inBoard.position.set(0, 3.8, -D_LEN / 2 + 0.26); grp.add(inBoard);
+
+  // Curved Command Console Desk + Holographic 3D Bar Chart
+  const desk = new THREE.Mesh(
+    new THREE.BoxGeometry(8.2, 0.92, 1.55),
+    new THREE.MeshStandardMaterial({ color: 0x162033, roughness: 0.3, metalness: 0.72 })
+  );
+  desk.position.set(0, 0.62, -2.55); desk.castShadow = true; grp.add(desk);
+  const deskTrim = new THREE.Mesh(new THREE.BoxGeometry(8.3, 0.06, 1.62), new THREE.MeshBasicMaterial({ color: r.color }));
+  deskTrim.position.set(0, 1.08, -2.55); grp.add(deskTrim);
+
+  ["ph", "ma", "ids"].forEach((sk, sIdx) => {
+    const sys = D[sk], row = sys.rows.find(x => x.m === r.models[0]) || sys.rows[0];
+    const h = Math.max(0.55, (row.f - 0.78) / 0.24 * 2.0);
+    const bar = new THREE.Mesh(
+      new THREE.BoxGeometry(0.82, h, 0.58),
+      new THREE.MeshStandardMaterial({ color: sys.hex, emissive: sys.hex, emissiveIntensity: 0.52, roughness: 0.2, metalness: 0.4 })
+    );
+    bar.position.set((sIdx - 1) * 2.2, 1.1 + h / 2, -2.3); bar.castShadow = true; grp.add(bar);
+
+    const mLabel = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.05, 0.52),
+      new THREE.MeshBasicMaterial({ map: makeCrispSign(sys.short.toUpperCase(), (row.f * 100).toFixed(2) + "% F1", sys.color) })
+    );
+    mLabel.position.set((sIdx - 1) * 2.2, 1.62, -3.1); grp.add(mLabel);
+  });
+
+  // Twin side server towers inside room
+  const iRackTex = makeServerRackFrontTex(signHex);
+  const iRackSide = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35, metalness: 0.72 });
+  const iRackFront = new THREE.MeshStandardMaterial({ map: iRackTex, emissiveMap: iRackTex, emissive: new THREE.Color(r.color), emissiveIntensity: 0.4 });
+  [-4.8, 4.8].forEach(rx => {
+    const iRack = new THREE.Mesh(new THREE.BoxGeometry(1.25, 3.6, 1.25), [iRackSide, iRackSide, iRackSide, iRackSide, iRackFront, iRackFront]);
+    iRack.position.set(rx, 1.95, -3.6); iRack.castShadow = true; grp.add(iRack);
+  });
+
+  // Floating holographic ring in room center
+  const holo = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.03, 12, 40), new THREE.MeshBasicMaterial({ color: r.color, transparent: true, opacity: 0.65 }));
+  holo.position.set(0, 2.7, -0.6); grp.add(holo);
+  roomHolos.push(holo);
+
+  const pL = new THREE.PointLight(r.color, 1.85, 18); pL.position.set(0, 4.4, 0.6); grp.add(pL);
+
+  dataCenters.forEach(dc => {
+    const start = new THREE.Vector3(dc.x, 0.65, dc.z - 1.2);
+    const end = new THREE.Vector3(r.x, 0.65, r.z + 2.5);
+    const lineGeo = new THREE.BufferGeometry().setFromPoints([start, end]);
+    bldgGrp.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: dc.color, transparent: true, opacity: 0.42 })));
+
+    const pkt = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 12), new THREE.MeshBasicMaterial({ color: dc.color }));
+    pkt.userData = { start, end, phase: Math.random(), speed: 0.18 + Math.random() * 0.14 };
+    bldgGrp.add(pkt);
+    dcPackets.push(pkt);
+  });
+});
+
+// ==================== UPGRADED ARTICULATED 3D TRAINEE CHARACTER ====================
+const charGrp = new THREE.Group();
+const jacketMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.38, metalness: 0.42 });
+const armorMat  = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.28, metalness: 0.68 });
+const pantMat   = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55, metalness: 0.2 });
+const bootMat   = new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.35, metalness: 0.45 });
+const skinMat   = new THREE.MeshStandardMaterial({ color: 0xe6bc9e, roughness: 0.52, metalness: 0.05 });
+const accentMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
+
+// Subtle soft contact shadow disc beneath feet
+const footShadow = new THREE.Mesh(
+  new THREE.CircleGeometry(0.62, 24),
+  new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.42, depthWrite: false })
+);
+footShadow.rotation.x = -Math.PI / 2; footShadow.position.y = 0.04; charGrp.add(footShadow);
+
+// Torso + chest trim + backpack
+const cBody = new THREE.Group(); charGrp.add(cBody);
+const cTorso = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.92, 0.36), jacketMat);
+cTorso.position.y = 1.48; cTorso.castShadow = true; cBody.add(cTorso);
+const cShoulder = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.22, 0.38), armorMat);
+cShoulder.position.y = 1.88; cShoulder.castShadow = true; cBody.add(cShoulder);
+const cChest = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.08, 0.40), accentMat);
+cChest.position.y = 1.66; cBody.add(cChest);
+const cBelt = new THREE.Mesh(new THREE.BoxGeometry(0.70, 0.12, 0.38), armorMat);
+cBelt.position.y = 1.04; cBody.add(cBelt);
+
+// Tech backpack with glowing status strip
+const cPack = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.62, 0.22), armorMat);
+cPack.position.set(0, 1.54, -0.26); cPack.castShadow = true; cBody.add(cPack);
+const cPackLed = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 0.04), accentMat);
+cPackLed.position.set(0, 1.72, -0.37); cBody.add(cPackLed);
+
+// Head + visor/glasses + styled hair + collar
+const cHeadGrp = new THREE.Group(); cHeadGrp.position.y = 2.02; cBody.add(cHeadGrp);
+const cNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 0.16, 12), skinMat);
+cNeck.position.y = 0.04; cHeadGrp.add(cNeck);
+const cHead = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.46, 0.42), skinMat);
+cHead.position.y = 0.30; cHead.castShadow = true; cHeadGrp.add(cHead);
+const cHair = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.19, 0.46), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 }));
+cHair.position.y = 0.50; cHeadGrp.add(cHair);
+const cVisor = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.11, 0.06), new THREE.MeshBasicMaterial({ color: 0x22d3ee }));
+cVisor.position.set(0, 0.32, 0.21); cHeadGrp.add(cVisor);
+// Groomed 3D beard for main trainee (boy #1)
+const cBeardMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.72 });
+const cChinBeard = new THREE.Mesh(new THREE.BoxGeometry(0.43, 0.16, 0.12), cBeardMat);
+cChinBeard.position.set(0, 0.14, 0.18); cHeadGrp.add(cChinBeard);
+const cMustache = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.05, 0.06), cBeardMat);
+cMustache.position.set(0, 0.22, 0.22); cHeadGrp.add(cMustache);
+[-0.20, 0.20].forEach(bx => {
+  const sb = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.22, 0.24), cBeardMat);
+  sb.position.set(bx, 0.23, 0.08); cHeadGrp.add(sb);
+});
+
+// Articulated Arms (pivots at shoulders)
+const armL = new THREE.Group(); armL.position.set(-0.46, 1.84, 0); cBody.add(armL);
+const armLMesh = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.72, 0.21), jacketMat);
+armLMesh.position.y = -0.34; armLMesh.castShadow = true; armL.add(armLMesh);
+const handL = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.15, 0.15), skinMat);
+handL.position.y = -0.76; armL.add(handL);
+
+const armR = new THREE.Group(); armR.position.set(0.46, 1.84, 0); cBody.add(armR);
+const armRMesh = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.72, 0.21), jacketMat);
+armRMesh.position.y = -0.34; armRMesh.castShadow = true; armR.add(armRMesh);
+const handR = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.15, 0.15), skinMat);
+handR.position.y = -0.76; armR.add(handR);
+
+// Articulated Legs with boots (pivots at hips)
+const legL = new THREE.Group(); legL.position.set(-0.18, 0.98, 0); charGrp.add(legL);
+const legLMesh = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.80, 0.26), pantMat);
+legLMesh.position.y = -0.40; legLMesh.castShadow = true; legL.add(legLMesh);
+const bootL = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.20, 0.36), bootMat);
+bootL.position.set(0, -0.88, 0.05); bootL.castShadow = true; legL.add(bootL);
+
+const legR = new THREE.Group(); legR.position.set(0.18, 0.98, 0); charGrp.add(legR);
+const legRMesh = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.80, 0.26), pantMat);
+legRMesh.position.y = -0.40; legRMesh.castShadow = true; legR.add(legRMesh);
+const bootR = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.20, 0.36), bootMat);
+bootR.position.set(0, -0.88, 0.05); bootR.castShadow = true; legR.add(bootR);
+
+const riyanTag = makeFloatingNameTag('Riyan Athar', '#22d3ee'); riyanTag.position.set(0, 2.95, 0); charGrp.add(riyanTag);
+charGrp.position.set(0, 0, 16.5);
+bldgGrp.add(charGrp);
+
+// ==================== 3D SECURITY GUARDS AROUND THE CYBER CENTER ====================
+const securityGuards = [];
+const gUniformMat = new THREE.MeshStandardMaterial({ color: 0x0b1220, roughness: 0.42, metalness: 0.45 });
+const gVestMat    = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.65 });
+const gCapMat     = new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.4, metalness: 0.5 });
+const gBadgeMat   = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+const gNeonMat    = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+const gSkinMat    = new THREE.MeshStandardMaterial({ color: 0xd9a984, roughness: 0.58, metalness: 0.04 });
+
+function createSecurityGuard(x, z, rotY, hasFlashlight = false) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  g.rotation.y = rotY;
+
+  // Soft contact shadow
+  const sh = new THREE.Mesh(
+    new THREE.CircleGeometry(0.58, 20),
+    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.42, depthWrite: false })
+  );
+  sh.rotation.x = -Math.PI / 2; sh.position.y = 0.03; g.add(sh);
+
+  // Legs & tactical boots
+  [-0.17, 0.17].forEach(lx => {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.23, 0.88, 0.25), gUniformMat);
+    leg.position.set(lx, 0.52, 0); leg.castShadow = true; g.add(leg);
+    const boot = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.18, 0.34), gCapMat);
+    boot.position.set(lx, 0.09, 0.04); boot.castShadow = true; g.add(boot);
+  });
+
+  // Torso & tactical security vest
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.90, 0.36), gUniformMat);
+  torso.position.y = 1.44; torso.castShadow = true; g.add(torso);
+  const vest = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.66, 0.42), gVestMat);
+  vest.position.y = 1.48; vest.castShadow = true; g.add(vest);
+  const belt = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.12, 0.40), gCapMat);
+  belt.position.y = 1.02; g.add(belt);
+
+  // Gold security badge + glowing cyan shoulder strips
+  const badge = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.04), gBadgeMat);
+  badge.position.set(-0.18, 1.62, 0.22); g.add(badge);
+  [-0.38, 0.38].forEach(sx => {
+    const shLed = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.24), gNeonMat);
+    shLed.position.set(sx, 1.88, 0); g.add(shLed);
+  });
+
+  // Head + peaked security cap + visor
+  const headGrp = new THREE.Group();
+  headGrp.position.y = 1.98;
+  g.add(headGrp);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.42, 0.40), gSkinMat);
+  head.position.y = 0.28; head.castShadow = true; headGrp.add(head);
+  const glasses = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.09, 0.06), gCapMat);
+  glasses.position.set(0, 0.30, 0.21); headGrp.add(glasses);
+  const capCrown = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.15, 0.44), gCapMat);
+  capCrown.position.set(0, 0.50, -0.02); headGrp.add(capCrown);
+  const capBrim = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.04, 0.22), gCapMat);
+  capBrim.position.set(0, 0.43, 0.24); headGrp.add(capBrim);
+  const capBadge = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.08, 0.03), gBadgeMat);
+  capBadge.position.set(0, 0.51, 0.21); headGrp.add(capBadge);
+
+  // Arms
+  const armL = new THREE.Group(); armL.position.set(-0.46, 1.82, 0); g.add(armL);
+  const armLM = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.70, 0.20), gUniformMat);
+  armLM.position.y = -0.32; armLM.castShadow = true; armL.add(armLM);
+  const handL = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.14, 0.15), gSkinMat);
+  handL.position.y = -0.72; armL.add(handL);
+
+  const armR = new THREE.Group(); armR.position.set(0.46, 1.82, 0); g.add(armR);
+  const armRM = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.70, 0.20), gUniformMat);
+  armRM.position.y = -0.32; armRM.castShadow = true; armR.add(armRM);
+  const handR = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.14, 0.15), gSkinMat);
+  handR.position.y = -0.72; armR.add(handR);
+
+  // Optional glowing flashlight / baton
+  if (hasFlashlight) {
+    armR.rotation.x = -0.45;
+    const torch = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.34, 10), gVestMat);
+    torch.rotation.x = Math.PI / 2;
+    torch.position.set(0, -0.70, 0.18);
+    armR.add(torch);
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(0.046, 10), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+    lens.position.set(0, -0.70, 0.355);
+    armR.add(lens);
+  }
+
+  bldgGrp.add(g);
+  securityGuards.push({
+    grp: g, head: headGrp, baseRotY: rotY,
+    phase: Math.random() * Math.PI * 2,
+    scanSpeed: 0.45 + Math.random() * 0.35
+  });
+}
+
+// Place 8 Security Guards: Gate guards stay stationed; patrol/wall guards move at night & guard walls in day
+[
+  { x: -6.2,  z: 27.6, rot: 0.0,          torch: true,  role: 'gate',   patrol: null },
+  { x:  6.2,  z: 27.6, rot: 0.0,          torch: true,  role: 'gate',   patrol: null },
+  { x:  9.2,  z: 23.2, rot: -0.55,        torch: false, role: 'gate',   patrol: null },
+  { x: -17.5, z: 22.8, rot: 0.3,          torch: true,  role: 'patrol', patrol: [[-17.5, 22.8], [-4.5, 19.5], [-17.5, 10.5], [-10.0, 8.2]] },
+  { x:  17.5, z: 22.8, rot: -0.3,         torch: true,  role: 'patrol', patrol: [[17.5, 22.8], [4.5, 19.5], [17.5, 10.5], [10.0, 8.2]] },
+  { x: -39.5, z: -2.0, rot: Math.PI / 2,  torch: true,  role: 'wall',   patrol: [[-39.5, 16], [-39.5, -24]] },
+  { x:  39.5, z: -2.0, rot: -Math.PI / 2, torch: true,  role: 'wall',   patrol: [[39.5, 16], [39.5, -24]] },
+  { x:   0.0, z: -31.8, rot: 0.0,         torch: false, role: 'wall',   patrol: [[-22, -31.8], [22, -31.8]] }
+].forEach((gd, i) => {
+  createSecurityGuard(gd.x, gd.z, gd.rot, gd.torch);
+  securityGuards[i].role = gd.role;
+  securityGuards[i].patrol = gd.patrol;
+  securityGuards[i].wpIdx = 0;
+  securityGuards[i].speed = 2.2 + (i % 3) * 0.35;
+  securityGuards[i].homeX = gd.x;
+  securityGuards[i].homeZ = gd.z;
+  securityGuards[i].homeRot = gd.rot;
+});
+
+// ==================== DAY-ONLY CYBER CENTER EMPLOYEES ====================
+const employeesGrp = new THREE.Group();
+employeesGrp.visible = false; // Hidden at night; shown during Day mode
+bldgGrp.add(employeesGrp);
+
+const employeeList = [];
+const empShirts = [0x0ea5e9, 0x10b981, 0xf59e0b, 0x6366f1, 0xec4899, 0x14b8a6];
+const empPantsMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.65 });
+const empSkinMat  = new THREE.MeshStandardMaterial({ color: 0xe6bc9e, roughness: 0.55 });
+const empHairMat  = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 });
+
+function createEmployee(x, z, rotY, colorHex) {
+  const e = new THREE.Group();
+  e.position.set(x, 0, z);
+  e.rotation.y = rotY;
+  const shirtMat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.5 });
+
+  [-0.16, 0.16].forEach(lx => {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.86, 0.22), empPantsMat);
+    leg.position.set(lx, 0.45, 0); leg.castShadow = true; e.add(leg);
+  });
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.84, 0.32), shirtMat);
+  torso.position.y = 1.32; torso.castShadow = true; e.add(torso);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.38, 0.36), empSkinMat);
+  head.position.y = 1.96; head.castShadow = true; e.add(head);
+  const hair = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.15, 0.40), empHairMat);
+  hair.position.y = 2.14; e.add(hair);
+  [-0.40, 0.40].forEach(ax => {
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.66, 0.18), shirtMat);
+    arm.position.set(ax, 1.34, 0); e.add(arm);
+  });
+
+  employeesGrp.add(e);
+  employeeList.push({ grp: e, baseY: 0, phase: Math.random() * Math.PI * 2, baseRot: rotY });
+}
+
+const employeeRoutes = [
+  // Employee 0: DC1 Phishing <-> DC2 Malware <-> Lobby
+  [[-11.5, 6.5], [0.0, 6.5], [-3.5, 13.5], [-11.5, 9.5]],
+  // Employee 1: DC2 Malware <-> DC3 IDS2018 <-> Lobby right
+  [[0.0, 6.5], [11.5, 6.5], [5.5, 13.8], [0.0, 10.5]],
+  // Employee 2: DC1 Phishing <-> Room 1 (LogReg) <-> Room 2 (KNN)
+  [[-11.5, 6.5], [roomMeta[1].roomCenter.x, roomMeta[1].roomCenter.z], [roomMeta[2].roomCenter.x, roomMeta[2].roomCenter.z], [-11.5, -2.5]],
+  // Employee 3: DC3 IDS2018 <-> Room 5 (Bonus) <-> Room 4 (Forest)
+  [[11.5, 6.5], [roomMeta[5].roomCenter.x, roomMeta[5].roomCenter.z], [roomMeta[4].roomCenter.x, roomMeta[4].roomCenter.z], [11.5, -2.5]],
+  // Employee 4: Lobby <-> Room 3 (Decision Tree) via center corridor
+  [[-5.5, 14.5], [-5.8, -2.0], [roomMeta[3].roomCenter.x, roomMeta[3].roomCenter.z], [5.8, -2.0], [4.5, 10.5]],
+  // Employee 5: Room 2 (KNN) <-> Room 3 (Tree) <-> Room 4 (Forest)
+  [[roomMeta[2].roomCenter.x, roomMeta[2].roomCenter.z], [roomMeta[3].roomCenter.x, roomMeta[3].roomCenter.z], [roomMeta[4].roomCenter.x, roomMeta[4].roomCenter.z], [0.0, -8.5]],
+  // Employee 6: DC1 <-> DC3 shuttle along the main concourse
+  [[-11.5, 7.6], [0.0, 8.2], [11.5, 7.6], [0.0, 7.0]],
+  // Employee 7: Room 1 (LogReg) <-> DC1 <-> Lobby
+  [[roomMeta[1].roomCenter.x, roomMeta[1].roomCenter.z], [-15.5, 8.5], [-5.2, 15.0], [-15.0, 6.5]]
+];
+employeeRoutes.forEach((route, idx) => {
+  const [sx, sz] = route[0];
+  createEmployee(sx, sz, 0, empShirts[idx % empShirts.length]);
+  const em = employeeList[idx];
+  em.route = route;
+  em.wpIdx = 1 % route.length;
+  em.speed = 2.0 + (idx % 3) * 0.35;
+  em.pauseTimer = (idx % 2) * 1.4;
+  em.path = [];
+  em.stuckTimer = 0;
+  em.lastPos = new THREE.Vector3(sx, 0, sz);
+});
+
+// ==================== COLLISION & FOLLOW-CAM + ZOOM ====================
+const CHAR_RADIUS = 0.55;
+const pathQueue = [];
+const charVel = new THREE.Vector3();
+
+let followDist = 11.5;
+let targetFollowDist = 11.5;
+let followYaw = 0;
+const curLook = new THREE.Vector3(0, 2.1, 16.5);
+const camPosSmooth = new THREE.Vector3(0, 6.2, 27.5);
+
+function setZoom(delta) {
+  targetFollowDist = Math.max(4.5, Math.min(23.0, targetFollowDist + delta));
+  document.getElementById("walkStatus").textContent =
+    `Follow-Cam Locked • Zoom ${Math.round((16 / targetFollowDist) * 100)}%`;
+}
+
+addEventListener("wheel", e => {
+  if (state !== "play") return;
+  e.preventDefault();
+  setZoom(e.deltaY * 0.012);
+}, { passive: false });
+
+document.getElementById("zoomInBtn").onclick = () => { playClickSFX(); setZoom(-2.4); };
+document.getElementById("zoomOutBtn").onclick = () => { playClickSFX(); setZoom(2.4); };
+
+function resolveCollisions(pos) {
+  pos.x = Math.max(-44, Math.min(44, pos.x));
+  pos.z = Math.max(-34, Math.min(24, pos.z));
+  for (let iter = 0; iter < 2; iter++) {
+    for (let i = 0; i < colliders.length; i++) {
+      const b = colliders[i];
+      if (b.type === "obb") {
+        // Transform player position into wall local space
+        const rx = pos.x - b.cx;
+        const rz = pos.z - b.cz;
+        const lx = rx * b.cos - rz * b.sin;
+        const lz = rx * b.sin + rz * b.cos;
+        const clx = Math.max(-b.hx, Math.min(lx, b.hx));
+        const clz = Math.max(-b.hz, Math.min(lz, b.hz));
+        const dx = lx - clx;
+        const dz = lz - clz;
+        const d2 = dx * dx + dz * dz;
+        if (d2 < CHAR_RADIUS * CHAR_RADIUS) {
+          let nx = 0, nz = 0, push = 0;
+          if (d2 > 0.00001) {
+            const d = Math.sqrt(d2);
+            nx = dx / d; nz = dz / d;
+            push = CHAR_RADIUS - d;
+          } else {
+            // Inside box fallback: push out along nearest face
+            const penX = b.hx - Math.abs(lx);
+            const penZ = b.hz - Math.abs(lz);
+            if (penX < penZ) { nx = lx < 0 ? -1 : 1; push = penX + CHAR_RADIUS; }
+            else { nz = lz < 0 ? -1 : 1; push = penZ + CHAR_RADIUS; }
+          }
+          // Transform push vector back to world space
+          pos.x += (nx * b.cos + nz * b.sin) * push;
+          pos.z += (-nx * b.sin + nz * b.cos) * push;
+        }
+      } else {
+        const cx = Math.max(b.minX, Math.min(pos.x, b.maxX));
+        const cz = Math.max(b.minZ, Math.min(pos.z, b.maxZ));
+        const dx = pos.x - cx, dz = pos.z - cz;
+        const d2 = dx * dx + dz * dz;
+        if (d2 < CHAR_RADIUS * CHAR_RADIUS) {
+          const d = Math.sqrt(d2) || 0.0001;
+          const push = CHAR_RADIUS - d;
+          pos.x += (dx / d) * push;
+          pos.z += (dz / d) * push;
+        }
+      }
+    }
+  }
+}
+
+
+// ==================== REAL A* GRID PATHFINDER & REROUTER ====================
+const NAV_MIN_X = -44, NAV_MAX_X = 44;
+const NAV_MIN_Z = -34, NAV_MAX_Z = 24;
+const NAV_STEP = 1.0;
+const NAV_W = Math.round((NAV_MAX_X - NAV_MIN_X) / NAV_STEP) + 1; // 89
+const NAV_H = Math.round((NAV_MAX_Z - NAV_MIN_Z) / NAV_STEP) + 1; // 59
+let navBlocked = null;
+
+function isPointBlocked(x, z, pad = 0.85) {
+  if (x < NAV_MIN_X + 0.5 || x > NAV_MAX_X - 0.5 || z < NAV_MIN_Z + 0.5 || z > NAV_MAX_Z - 0.5) return true;
+  for (let i = 0; i < colliders.length; i++) {
+    const b = colliders[i];
+    if (b.type === "obb") {
+      const rx = x - b.cx, rz = z - b.cz;
+      const lx = rx * b.cos - rz * b.sin;
+      const lz = rx * b.sin + rz * b.cos;
+      const clx = Math.max(-b.hx, Math.min(lx, b.hx));
+      const clz = Math.max(-b.hz, Math.min(lz, b.hz));
+      const dx = lx - clx, dz = lz - clz;
+      if (dx * dx + dz * dz < pad * pad) return true;
+    } else {
+      const cx = Math.max(b.minX, Math.min(x, b.maxX));
+      const cz = Math.max(b.minZ, Math.min(z, b.maxZ));
+      const dx = x - cx, dz = z - cz;
+      if (dx * dx + dz * dz < pad * pad) return true;
+    }
+  }
+  return false;
+}
+
+function buildNavGrid() {
+  navBlocked = new Uint8Array(NAV_W * NAV_H);
+  for (let gz = 0; gz < NAV_H; gz++) {
+    const wz = NAV_MIN_Z + gz * NAV_STEP;
+    for (let gx = 0; gx < NAV_W; gx++) {
+      const wx = NAV_MIN_X + gx * NAV_STEP;
+      if (isPointBlocked(wx, wz, 0.82)) navBlocked[gz * NAV_W + gx] = 1;
+    }
+  }
+}
+
+function worldToGrid(x, z) {
+  return {
+    gx: Math.max(0, Math.min(NAV_W - 1, Math.round((x - NAV_MIN_X) / NAV_STEP))),
+    gz: Math.max(0, Math.min(NAV_H - 1, Math.round((z - NAV_MIN_Z) / NAV_STEP)))
+  };
+}
+function gridToWorld(gx, gz) {
+  return new THREE.Vector3(NAV_MIN_X + gx * NAV_STEP, 0, NAV_MIN_Z + gz * NAV_STEP);
+}
+
+function findNearestWalkable(gx, gz) {
+  if (!navBlocked[gz * NAV_W + gx]) return { gx, gz };
+  for (let r = 1; r <= 6; r++) {
+    for (let dz = -r; dz <= r; dz++) {
+      for (let dx = -r; dx <= r; dx++) {
+        const nx = gx + dx, nz = gz + dz;
+        if (nx >= 0 && nx < NAV_W && nz >= 0 && nz < NAV_H && !navBlocked[nz * NAV_W + nx]) {
+          return { gx: nx, gz: nz };
+        }
+      }
+    }
+  }
+  return { gx, gz };
+}
+
+function hasLineOfSight(a, b) {
+  const dist = Math.hypot(b.x - a.x, b.z - a.z);
+  const steps = Math.max(2, Math.ceil(dist / 0.45));
+  for (let i = 1; i < steps; i++) {
+    const u = i / steps;
+    const x = a.x + (b.x - a.x) * u;
+    const z = a.z + (b.z - a.z) * u;
+    if (isPointBlocked(x, z, 0.78)) return false;
+  }
+  return true;
+}
+
+function findPathAStar(startVec, goalVec) {
+  if (!navBlocked) buildNavGrid();
+  const s = findNearestWalkable(worldToGrid(startVec.x, startVec.z).gx, worldToGrid(startVec.x, startVec.z).gz);
+  const g = findNearestWalkable(worldToGrid(goalVec.x, goalVec.z).gx, worldToGrid(goalVec.x, goalVec.z).gz);
+  const startIdx = s.gz * NAV_W + s.gx;
+  const goalIdx = g.gz * NAV_W + g.gx;
+  if (startIdx === goalIdx) return [goalVec.clone()];
+
+  const total = NAV_W * NAV_H;
+  const gScore = new Float32Array(total); gScore.fill(1e9);
+  const fScore = new Float32Array(total); fScore.fill(1e9);
+  const cameFrom = new Int32Array(total); cameFrom.fill(-1);
+  const closed = new Uint8Array(total);
+  const open = [startIdx];
+  const inOpen = new Uint8Array(total); inOpen[startIdx] = 1;
+
+  gScore[startIdx] = 0;
+  fScore[startIdx] = Math.hypot(g.gx - s.gx, g.gz - s.gz);
+
+  const dirs = [
+    [1,0,1], [-1,0,1], [0,1,1], [0,-1,1],
+    [1,1,1.414], [-1,1,1.414], [1,-1,1.414], [-1,-1,1.414]
+  ];
+
+  let bestIdx = startIdx;
+  let bestH = Math.hypot(g.gx - s.gx, g.gz - s.gz);
+
+  while (open.length > 0) {
+    let minI = 0;
+    for (let i = 1; i < open.length; i++) {
+      if (fScore[open[i]] < fScore[open[minI]]) minI = i;
+    }
+    const cur = open.splice(minI, 1)[0];
+    inOpen[cur] = 0;
+    if (cur === goalIdx) { bestIdx = cur; break; }
+    closed[cur] = 1;
+
+    const cx = cur % NAV_W, cz = (cur - cx) / NAV_W;
+    for (let d = 0; d < 8; d++) {
+      const dx = dirs[d][0], dz = dirs[d][1], cost = dirs[d][2];
+      const nx = cx + dx, nz = cz + dz;
+      if (nx < 0 || nx >= NAV_W || nz < 0 || nz >= NAV_H) continue;
+      const nIdx = nz * NAV_W + nx;
+      if (closed[nIdx] || navBlocked[nIdx]) continue;
+      // Prevent cutting diagonally across wall corners
+      if (dx !== 0 && dz !== 0) {
+        if (navBlocked[cz * NAV_W + nx] || navBlocked[nz * NAV_W + cx]) continue;
+      }
+      const tentG = gScore[cur] + cost;
+      if (tentG < gScore[nIdx]) {
+        cameFrom[nIdx] = cur;
+        gScore[nIdx] = tentG;
+        const h = Math.hypot(g.gx - nx, g.gz - nz);
+        fScore[nIdx] = tentG + h;
+        if (h < bestH) { bestH = h; bestIdx = nIdx; }
+        if (!inOpen[nIdx]) { open.push(nIdx); inOpen[nIdx] = 1; }
+      }
+    }
+  }
+
+  // Reconstruct raw path
+  const raw = [];
+  let cur = bestIdx;
+  while (cur !== -1 && cur !== startIdx) {
+    const cx = cur % NAV_W, cz = (cur - cx) / NAV_W;
+    raw.push(gridToWorld(cx, cz));
+    cur = cameFrom[cur];
+  }
+  raw.reverse();
+  if (raw.length === 0) return [goalVec.clone()];
+  raw.push(goalVec.clone());
+
+  // Line-of-sight smoothing for natural, straight, corner-hugging movement
+  const smooth = [];
+  let anchor = startVec.clone();
+  let i = 0;
+  while (i < raw.length) {
+    let farthest = i;
+    for (let j = raw.length - 1; j > i; j--) {
+      if (hasLineOfSight(anchor, raw[j])) { farthest = j; break; }
+    }
+    smooth.push(raw[farthest]);
+    anchor = raw[farthest];
+    i = farthest + 1;
+  }
+  return smooth;
+}
+
+let activeGoal = null;
+let stuckTimer = 0;
+const lastProgressPos = new THREE.Vector3();
+
+// ==================== 10-SECOND ROOM DWELL TIMER ====================
+const DWELL_SECONDS = 60;
+let dwellRemaining = 0;
+let dwellTimer = null;
+let dwellPaused = false;
+let dwellActive = false;
+let pendingRoomArrival = false;
+
+function stopDwellTimer() {
+  if (dwellTimer) { clearInterval(dwellTimer); dwellTimer = null; }
+  clearPostSpeechStay();
+  dwellActive = false;
+  dwellPaused = false;
+  dwellRemaining = 0;
+  pendingRoomArrival = false;
+}
+
+function updateDwellUI() {
+  const lbl = document.getElementById("dwellLabel");
+  const fill = document.getElementById("dwellFill");
+  const pBtn = document.getElementById("dwellPauseBtn");
+  if (!lbl || !fill) return;
+  if (pendingRoomArrival) {
+    lbl.textContent = `🚶 Walking to room... (60s starts on arrival)`;
+  } else if (dwellPaused) {
+    lbl.textContent = `⏸ Paused (${dwellRemaining}s left) • Inspect results`;
+  } else if (dwellRemaining > 0) {
+    lbl.textContent = `⏱ Exploring Room: ${dwellRemaining}s / ${DWELL_SECONDS}s`;
+  } else {
+    lbl.textContent = speechDoneForRoom ? `✓ Speech done • 4.5s viva pause (silent)` : `🔊 Finishing voice explanation...`;
+  }
+  const pct = ((DWELL_SECONDS - dwellRemaining) / DWELL_SECONDS) * 100;
+  fill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+  if (pBtn) pBtn.textContent = dwellPaused ? "▶ Resume" : "⏸ Pause";
+}
+
+let speechDoneForRoom = false;
+let postSpeechStayTimer = null;
+
+function clearPostSpeechStay() {
+  if (postSpeechStayTimer) {
+    clearTimeout(postSpeechStayTimer);
+    postSpeechStayTimer = null;
+  }
+}
+
+function schedulePostSpeechNextRoom() {
+  clearPostSpeechStay();
+  if (!autoTourActive || currentRoom === 0) return;
+  const lbl = document.getElementById("dwellLabel");
+  if (lbl) lbl.textContent = "✓ Speech done • 4.5s quiet viva pause (no speech)...";
+  postSpeechStayTimer = setTimeout(() => {
+    if (autoTourActive && currentRoom > 0 && !dwellPaused && !document.getElementById("vivaPreviewModal")) {
+      goToRoom((currentRoom % 5) + 1);
+    }
+  }, 4500);
+}
+
+function startDwellTimer() {
+  stopDwellTimer();
+  clearPostSpeechStay();
+  speechDoneForRoom = false;
+  dwellRemaining = DWELL_SECONDS;
+  dwellActive = true;
+  dwellPaused = false;
+  updateDwellUI();
+  dwellTimer = setInterval(() => {
+    if (dwellPaused) return;
+    if (dwellRemaining > 0) {
+      dwellRemaining -= 1;
+      updateDwellUI();
+    }
+    if (dwellRemaining <= 0 && autoTourActive && currentRoom > 0) {
+      // Only advance after voice explanation has finished (or if speechSynthesis is unavailable/muted)
+      const speaking = (!soundOn || !('speechSynthesis' in window)) ? false : window.speechSynthesis.speaking;
+      if (!speaking && speechDoneForRoom) {
+        clearInterval(dwellTimer);
+        dwellTimer = null;
+        dwellActive = false;
+        schedulePostSpeechNextRoom();
+      }
+    }
+  }, 1000);
+}
+
+function toggleDwellPause() {
+  if (!dwellActive) return;
+  dwellPaused = !dwellPaused;
+  updateDwellUI();
+}
+
+// ==================== STATE & NAVIGATION ====================
+let state = "gate";
+let t0 = 0, currentRoom = 0, activeSys = "ph", autoTourActive = false;
+let gatesOpen = true;
+let gateAnim = 1; // 1 = open, 0 = closed
+let droneActive = false;
+let droneAngle = 0;
+let isNightMode = true;
+const keys = {};
+
+addEventListener("keydown", e => {
+  const k = e.key.toLowerCase();
+  keys[k] = true;
+  if (state === "gate" && e.key === "Enter") document.getElementById("unlockBtn").click();
+  if (state === "play") {
+    if (e.key === "ArrowRight") goToRoom((currentRoom + 1) % ROOMS.length);
+    if (e.key === "ArrowLeft") goToRoom((currentRoom - 1 + ROOMS.length) % ROOMS.length);
+    if (e.key === " ") { e.preventDefault(); toggleTour(); }
+    if (k === "z" || k === "=") setZoom(-1.6);
+    if (k === "x" || k === "-") setZoom(1.6);
+  }
+});
+addEventListener("keyup", e => { keys[e.key.toLowerCase()] = false; });
+
+document.getElementById("unlockBtn").onclick = () => {
+  if (state !== "gate") return;
+  try { playVaultSFX(); } catch (e) {}
+  state = "unlocking"; t0 = performance.now();
+  const gs = document.getElementById("gateStat"); if (gs) gs.textContent = "AUTHENTICATING CYBER GATEWAY...";
+};
+
+document.getElementById("enterBuildingBtn").onclick = () => {
+  playClickSFX();
+  const intro = document.getElementById("intro"); intro.classList.remove("show");
+  setTimeout(() => {
+    intro.style.display = "none"; vaultGrp.visible = false; bldgGrp.visible = true;
+    state = "play"; document.getElementById("hud").style.display = "block";
+    // Start the city car arrival cinematic (cars wandering -> hero car arrives -> 2 boys & 1 girl walk inside)
+    arrivalPhase = "drive";
+    arrivalTimer = 0;
+    heroCar.position.set(-54, 0.05, 36);
+    heroCar.rotation.y = Math.PI / 2;
+    charGrp.visible = false;
+    boy2Grp.visible = false;
+    girlGrp.visible = false;
+    camPosSmooth.set(-28, 16, 56);
+    curLook.set(0, 2.0, 28);
+    showGtaBanner("CITY ARRIVAL", "Cars approaching the central Cyber Center");
+    document.getElementById("walkStatus").textContent = "Arriving at Cyber Training Center...";
+  }, 480);
+};
+
+function startFarewellSequence() {
+  if (state !== "play") return;
+  playClickSFX();
+  if (autoTourActive) toggleTour();
+  stopDwellTimer();
+  stopNarration();
+  pathQueue.length = 0;
+  droneActive = false; cityViewActive = false; cityDroneActive = false;
+  document.getElementById("droneBtn").classList.remove("active");
+  document.getElementById("cityViewBtn").classList.remove("active");
+  document.getElementById("cityDroneBtn").classList.remove("active");
+  document.getElementById("panel").classList.remove("open");
+  document.getElementById("goodbyeOverlay").classList.remove("show");
+  document.getElementById("goodbyeOverlay").style.display = "none";
+  document.getElementById("farewellBox").style.display = "none";
+
+  // Position team & Riyan Ather at the front lobby apron for the farewell
+  gatesOpen = true;
+  document.getElementById("gateToggleBtn").textContent = "🚧 Close Gates";
+  document.getElementById("gateToggleBtn").classList.remove("active");
+
+  charGrp.visible = true;
+  boy2Grp.visible = true;
+  girlGrp.visible = true;
+  heroCar.visible = true;
+  heroCar.position.set(0, 0.05, 30.8);
+  heroCar.rotation.y = Math.PI / 2; // Facing East along boulevard to drive away
+
+  charGrp.position.set(0, 0, 17.5);
+  charGrp.rotation.y = 0; // Facing South toward the students & exit
+  boy2Grp.position.set(-1.7, 0, 20.6);
+  boy2Grp.rotation.y = Math.PI; // Facing North toward Riyan
+  girlGrp.position.set(1.7, 0, 20.6);
+  girlGrp.rotation.y = Math.PI;
+
+  farewellPhase = "riyan_speak";
+  farewellTimer = 0;
+
+  const fb = document.getElementById("farewellBox");
+  document.getElementById("fwSpeaker").textContent = "RIYAN ATHAR · LAB INSTRUCTOR";
+  document.getElementById("fwText").textContent = "“Good Work both of you . You both worked hard on this project, and congratulations, you got the highest, absolutely 20 out of 20. Well done, and do this type of work in the future. Allah Hafiz.”";
+  document.getElementById("fwBadge").style.display = "inline-block";
+  fb.style.display = "block";
+  document.getElementById("walkStatus").textContent = "Riyan Athar is giving final evaluation feedback...";
+  showGtaBanner("EVALUATION COMPLETE", "20 / 20 — OUTSTANDING WORK");
+  speakFarewellSequence();
+}
+
+document.getElementById("farewellBtn").onclick = startFarewellSequence;
+
+document.getElementById("restartAfterByeBtn").onclick = () => {
+  playClickSFX();
+  const ov = document.getElementById("goodbyeOverlay");
+  ov.classList.remove("show");
+  setTimeout(() => { ov.style.display = "none"; }, 450);
+  farewellPhase = "idle";
+  charGrp.visible = true;
+  boy2Grp.visible = true;
+  girlGrp.visible = true;
+  heroCar.position.set(0, 0.05, 30.8);
+  heroCar.rotation.y = Math.PI / 2;
+  charGrp.position.set(0, 0, 16.5);
+  boy2Grp.position.set(-1.6, 0, 17.8);
+  girlGrp.position.set(1.6, 0, 17.8);
+  document.getElementById("walkStatus").textContent = "Follow-Cam Locked on Trainee";
+  goToRoom(0);
+};
+
+document.getElementById("relockBtn").onclick = () => {
+  farewellPhase = "idle";
+  document.getElementById("farewellBox").style.display = "none";
+  document.getElementById("goodbyeOverlay").classList.remove("show");
+  document.getElementById("goodbyeOverlay").style.display = "none";
+  if (autoTourActive) toggleTour();
+  stopDwellTimer();
+  state = "gate"; bldgGrp.visible = false; vaultGrp.visible = true;
+  doorLeft.position.x = -1.95; doorRight.position.x = 1.95; doorLeft.rotation.y = 0; doorRight.rotation.y = 0; camera.position.set(0, 2.2, 8.6); curLook.set(0, 0, 0);
+  document.getElementById("hud").style.display = "none";
+  document.getElementById("panel").classList.remove("open");
+  const g = document.getElementById("gate"); g.style.display = "flex";
+  const gs = document.getElementById("gateStat"); if (gs) gs.textContent = "VAULT LOCKED • PURPLE CORE READY";
+  setTimeout(() => g.style.opacity = "1", 30);
+};
+
+document.getElementById("sfxBtn").onclick = e => { soundOn = !soundOn; if (!soundOn) stopNarration(); e.target.textContent = soundOn ? "🔊 SFX" : "🔇 MUTE"; };
+
+document.getElementById("gateToggleBtn").onclick = () => {
+  playClickSFX();
+  gatesOpen = !gatesOpen;
+  const btn = document.getElementById("gateToggleBtn");
+  btn.textContent = gatesOpen ? "🚧 Close Gates" : "🚧 Open Gates";
+  btn.classList.toggle("active", !gatesOpen);
+  document.getElementById("walkStatus").textContent = gatesOpen
+    ? "Security Gates Opening • Entry Clear"
+    : "Security Gates Closing • Perimeter Locked";
+  showGtaBanner("SECURITY GATE", gatesOpen ? "GATES OPENING" : "GATES LOCKED");
+};
+
+document.getElementById("cityViewBtn").onclick = () => {
+  playClickSFX();
+  cityViewActive = !cityViewActive;
+  cityDroneActive = false;
+  droneActive = false;
+  document.getElementById("cityViewBtn").classList.toggle("active", cityViewActive);
+  document.getElementById("cityDroneBtn").classList.remove("active");
+  document.getElementById("droneBtn").classList.remove("active");
+  if (cityViewActive) {
+    document.getElementById("panel").classList.remove("open");
+    document.getElementById("walkStatus").textContent = "City Street View • Aligned City & Central Data Center";
+    showGtaBanner("CITY VIEW", "Aligned Grid City • Data Center at Center");
+  } else {
+    document.getElementById("walkStatus").textContent = "Follow-Cam Locked on Trainee";
+  }
+};
+
+document.getElementById("cityDroneBtn").onclick = () => {
+  playClickSFX();
+  cityDroneActive = !cityDroneActive;
+  cityViewActive = false;
+  droneActive = false;
+  document.getElementById("cityDroneBtn").classList.toggle("active", cityDroneActive);
+  document.getElementById("cityViewBtn").classList.remove("active");
+  document.getElementById("droneBtn").classList.remove("active");
+  if (cityDroneActive) {
+    document.getElementById("panel").classList.remove("open");
+    document.getElementById("walkStatus").textContent = "City Drone View • High-Altitude Orbit";
+    showGtaBanner("CITY DRONE", "High-Altitude Overview of the City");
+  } else {
+    document.getElementById("walkStatus").textContent = "Follow-Cam Locked on Trainee";
+  }
+};
+
+document.getElementById("droneBtn").onclick = () => {
+  cityViewActive = false; cityDroneActive = false;
+  document.getElementById("cityViewBtn").classList.remove("active");
+  document.getElementById("cityDroneBtn").classList.remove("active");
+  playClickSFX();
+  droneActive = !droneActive;
+  const btn = document.getElementById("droneBtn");
+  btn.classList.toggle("active", droneActive);
+  btn.textContent = droneActive ? "✕ Exit Drone View" : "🚁 Drone View";
+  if (droneActive) {
+    document.getElementById("panel").classList.remove("open");
+    document.getElementById("walkStatus").textContent = "Aerial Drone View Active • Orbiting Cyber Center";
+    showGtaBanner("DRONE VIEW", "Aerial Overview of Cyber Center");
+  } else {
+    document.getElementById("walkStatus").textContent = "Follow-Cam Locked on Trainee";
+  }
+};
+
+function applyDayNight() {
+  skyMesh.visible = isNightMode;
+  daySkyMesh.visible = !isNightMode;
+  starsPoints.visible = isNightMode;
+  moonOrb.visible = isNightMode;
+  sunOrb.visible = !isNightMode;
+  employeesGrp.visible = !isNightMode;
+
+  if (isNightMode) {
+    scene.background = new THREE.Color(0x0b1024);
+    scene.fog = new THREE.FogExp2(0x0d1226, 0.0068);
+    bldgAmbient.color.setHex(0x94a3b8); bldgAmbient.intensity = 0.62;
+    moonLight.color.setHex(0xc7d2fe); moonLight.intensity = 1.35;
+    bldgHemi.color.setHex(0x818cf8); bldgHemi.groundColor.setHex(0x0f172a); bldgHemi.intensity = 0.65;
+    renderer.toneMappingExposure = 1.32;
+    lampLights.forEach(l => l.intensity = 0.72);
+    bulbMat.color.setHex(0xfef3c7);
+  } else {
+    scene.background = new THREE.Color(0x7dd3fc);
+    scene.fog = new THREE.FogExp2(0xbae6fd, 0.0032);
+    bldgAmbient.color.setHex(0xf8fafc); bldgAmbient.intensity = 0.95;
+    moonLight.color.setHex(0xfffbeb); moonLight.intensity = 1.85;
+    bldgHemi.color.setHex(0xbae6fd); bldgHemi.groundColor.setHex(0x475569); bldgHemi.intensity = 0.85;
+    renderer.toneMappingExposure = 1.18;
+    lampLights.forEach(l => l.intensity = 0.0);
+    bulbMat.color.setHex(0x94a3b8);
+  }
+}
+
+document.getElementById("dayNightBtn").onclick = () => {
+  playClickSFX();
+  isNightMode = !isNightMode;
+  applyDayNight();
+  const btn = document.getElementById("dayNightBtn");
+  btn.textContent = isNightMode ? "☀️ Day Mode" : "🌙 Night Mode";
+  btn.classList.toggle("active", !isNightMode);
+  document.getElementById("walkStatus").textContent = isNightMode
+    ? "Night Mode • Only Security Guards Patrolling"
+    : "Day Mode • Cyber Center Employees Active";
+  showGtaBanner(isNightMode ? "NIGHT SECURITY" : "DAY OPERATIONS", isNightMode ? "Guards Patrolling the Center" : "Employees Active in the Center");
+};
+
+document.getElementById("dcViewBtn").onclick = () => {
+  if (droneActive) document.getElementById("droneBtn").click();
+  playClickSFX();
+  stopDwellTimer();
+  document.getElementById("panel").classList.remove("open");
+  pathQueue.length = 0;
+  pathQueue.push(new THREE.Vector3(0, 0, 9.5));
+  targetFollowDist = 17.5;
+  document.getElementById("walkStatus").textContent = "Follow-Cam Zoomed Out • 3 Data Centers";
+  showGtaBanner("DATA CENTERS", "3 Live Datasets Streaming to 5 Rooms");
+};
+
+function showGtaBanner(kicker, title) {
+  const b = document.getElementById("gtaBanner");
+  document.getElementById("gtaKicker").textContent = kicker;
+  document.getElementById("gtaTitle").textContent = title.toUpperCase();
+  b.classList.add("show");
+  clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("show"), 2600);
+}
+
+function goToRoom(idx) {
+  currentRoom = idx; playClickSFX();
+  document.querySelectorAll("#nav button[data-r]").forEach(b => b.classList.toggle("on", Number(b.dataset.r) === idx));
+  const r = ROOMS[idx];
+  const panel = document.getElementById("panel");
+
+  pathQueue.length = 0;
+  stopDwellTimer();
+  stuckTimer = 0;
+
+  if (idx === 0) {
+    stopNarration();
+    panel.classList.remove("open");
+    const goal = new THREE.Vector3(0, 0, 16.5);
+    activeGoal = goal;
+    pathQueue.push(...findPathAStar(charGrp.position, goal));
+    lastProgressPos.copy(charGrp.position);
+    targetFollowDist = 12.5;
+    document.getElementById("walkStatus").textContent = "Walking to Lobby... (Auto-routed)";
+    return;
+  }
+
+  const meta = roomMeta[idx];
+  const goal = meta ? meta.roomCenter.clone() : new THREE.Vector3(r.x, 0, r.z);
+  activeGoal = goal;
+  const route = findPathAStar(charGrp.position, goal);
+  pathQueue.push(...route);
+  lastProgressPos.copy(charGrp.position);
+
+  pendingRoomArrival = true;
+  targetFollowDist = 7.2;
+  showGtaBanner(r.badge, r.title);
+  document.getElementById("walkStatus").textContent = `Walking to ${r.title}... (timer starts on arrival)`;
+
+  renderPanel();
+  panel.classList.add("open");
+}
+
+function renderPanel() {
+  const r = ROOMS[currentRoom], p = document.getElementById("panel");
+  if (currentRoom === 0) return;
+
+  const isAll = activeSys === "all";
+  const keysToShow = isAll ? ["ph", "ma", "ids"] : [activeSys];
+
+  p.innerHTML = `
+    <div class="panel-head">
+      <div>
+        <span class="r-badge">${r.badge}</span>
+        <h2>${r.title}</h2>
+      </div>
+      <button class="close-btn" onclick="document.getElementById('panel').classList.remove('open')">✕</button>
+    </div>
+
+    <div class="dwell-bar-wrap">
+      <div class="dwell-top">
+        <span id="dwellLabel">⏱ Exploring Room: ${dwellRemaining}s / ${DWELL_SECONDS}s</span>
+        <span>AUTO-STAY</span>
+      </div>
+      <div class="dwell-track"><div class="dwell-fill" id="dwellFill"></div></div>
+      <div class="dwell-actions">
+        <button class="mini-btn" id="dwellPauseBtn" onclick="toggleDwellPause()">${dwellPaused ? "▶ Resume" : "⏸ Pause"}</button>
+        <button class="mini-btn" onclick="startDwellTimer()">↺ Reset 60s</button>
+        <button class="mini-btn" onclick="speakRoom(currentRoom)">🔊 Narrate Room</button>
+        <button class="mini-btn" onclick="stopNarration()">⏹ Stop Voice</button>
+        <button class="mini-btn" onclick="goToRoom((currentRoom % 5) + 1)">Skip → Next Room</button>
+      </div>
+    </div>
+
+    <p class="sub">${r.sub}</p>
+    <div class="work-box">${r.work}</div>
+
+    <h3>1. Choose Dataset for Results</h3>
+    <div class="sys-tabs">
+      ${["ph","ma","ids"].map(k => {
+        const s = D[k], row = s.rows.find(x => x.m === r.models[0]);
+        const v = row ? (row.f * 100).toFixed(2) + "%" : "N/A";
+        return `<div class="sys-card ${activeSys === k ? 'on' : ''}" onclick="activeSys='${k}';renderPanel();"><b>${s.short}</b><div class="score" style="color:${s.color}">${v}</div><span>F1 Score</span></div>`;
+      }).join("")}
+    </div>
+    <button class="all-sys-btn ${isAll ? 'on' : ''}" onclick="activeSys='all';renderPanel();">📊 View All 3 Datasets Together</button>
+
+    ${keysToShow.map(k => {
+      const sys = D[k];
+      const filtered = sys.rows.filter(row => r.models.includes(row.m));
+      return `
+        <h3>${sys.name} — Room Results</h3>
+        <table>
+          <tr><th>Model</th><th>Acc</th><th>Prec</th><th>Rec</th><th>F1</th><th>FP</th><th>FN</th></tr>
+          ${filtered.map((row,i)=>`<tr class="${i===0?'win':''}"><td>${row.m}</td><td>${row.te.toFixed(4)}</td><td>${row.p.toFixed(4)}</td><td>${row.r.toFixed(4)}</td><td>${row.f.toFixed(4)}</td><td>${row.fp}</td><td>${row.fn}</td></tr>`).join("")}
+        </table>
+      `;
+    }).join("")}
+
+    <h3>3-System F1 (${r.models[0]})</h3>
+    ${["ph","ma","ids"].map(k => {
+      const s = D[k], row = s.rows.find(x => x.m === r.models[0]);
+      const pct = row ? (row.f * 100).toFixed(2) : 0;
+      return `<div class="bar-row"><span class="lbl">${s.name}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${s.color}"></div></div><span class="bar-val">${pct}%</span></div>`;
+    }).join("")}
+
+    <h3>2. Print / Download Results</h3>
+    <div class="export-grid">
+      <button class="exp-btn pdf" onclick="exportPDF()">🖨 Print / Save PDF</button>
+      <button class="exp-btn docx" onclick="exportDOCX()">📄 Download .DOCX</button>
+      <button class="exp-btn txt" onclick="exportTXT()">📝 Download .TXT</button>
+      <button class="exp-btn csv" onclick="exportCSV()">📊 Download .CSV</button>
+      <button class="exp-btn md" onclick="exportMD()">📋 Download .MD (Markdown Report)</button>
+      <button class="exp-btn pdf" style="grid-column: span 2;" onclick="openVivaPreviewModal()">👁 Viva Preview (PDF / Files View)</button>
+    </div>
+
+    <p class="ft">${isAll ? "Showing all 3 datasets (Web Phishing, Android Malware, IDS2018)" : D[activeSys].sub}</p>
+  `;
+  updateDwellUI();
+}
+
+document.querySelectorAll("#nav button[data-r]").forEach(b => b.onclick = () => goToRoom(Number(b.dataset.r)));
+document.getElementById("prevBtn").onclick = () => goToRoom((currentRoom - 1 + ROOMS.length) % ROOMS.length);
+document.getElementById("nextBtn").onclick = () => goToRoom((currentRoom + 1) % ROOMS.length);
+
+function toggleTour() {
+  const b = document.getElementById("tourBtn");
+  autoTourActive = !autoTourActive;
+  if (!autoTourActive) {
+    b.textContent = "▶ Auto Tour (60s)";
+    b.classList.remove("active");
+  } else {
+    b.textContent = "■ Stop Tour";
+    b.classList.add("active");
+    if (currentRoom === 0) goToRoom(1);
+    else if (!dwellActive) startDwellTimer();
+  }
+}
+document.getElementById("tourBtn").onclick = toggleTour;
+
+function onResize() {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
+}
+addEventListener("resize", onResize);
+
+const clock = new THREE.Clock();
+const ez = t => t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2,2)/2;
+
+function loop(now) {
+  requestAnimationFrame(loop);
+  try {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
+
+  if (bldgGrp.visible) {
+    // Animate wandering city traffic cars on the aligned avenue ring
+    trafficCars.forEach(tc => {
+      const tgt = tc.route[tc.wpIdx];
+      const dx = tgt[0] - tc.mesh.position.x;
+      const dz = tgt[1] - tc.mesh.position.z;
+      const dist = Math.hypot(dx, dz);
+      if (dist < 1.2) {
+        tc.wpIdx = (tc.wpIdx + 1) % tc.route.length;
+      } else {
+        tc.mesh.position.x += (dx / dist) * Math.min(dist, tc.speed * dt);
+        tc.mesh.position.z += (dz / dist) * Math.min(dist, tc.speed * dt);
+        tc.mesh.rotation.y = Math.atan2(dx, dz);
+      }
+    });
+
+    // Hero Car Arrival & 3 People (2 Boys + 1 Girl) entering the Cyber Training Center
+    if (arrivalPhase === "drive") {
+      arrivalTimer += dt;
+      if (heroCar.position.x < 0) {
+        heroCar.position.x = Math.min(0, heroCar.position.x + 15.0 * dt);
+        heroCar.rotation.y = Math.PI / 2;
+      } else if (heroCar.position.z > 30.8) {
+        heroCar.rotation.y = Math.PI;
+        heroCar.position.z = Math.max(30.8, heroCar.position.z - 8.5 * dt);
+      } else {
+        arrivalPhase = "walk";
+        arrivalTimer = 0;
+        charGrp.visible = true;
+        boy2Grp.visible = true;
+        girlGrp.visible = true;
+        charGrp.position.set(0, 0, 29.0);
+        boy2Grp.position.set(-1.6, 0, 29.4);
+        girlGrp.position.set(1.6, 0, 29.4);
+        showGtaBanner("TEAM ARRIVED", "2 Boys & 1 Girl Entering the Center");
+        document.getElementById("walkStatus").textContent = "Team entering the Cyber Training Center...";
+      }
+    } else if (arrivalPhase === "walk") {
+      arrivalTimer += dt;
+      const spd = 4.6 * dt;
+      if (charGrp.position.z > 16.5) {
+        charGrp.position.z = Math.max(16.5, charGrp.position.z - spd);
+        charGrp.rotation.y = Math.PI;
+        boy2Grp.position.z = Math.max(17.8, boy2Grp.position.z - spd * 0.92);
+        boy2Grp.rotation.y = Math.PI;
+        girlGrp.position.z = Math.max(17.8, girlGrp.position.z - spd * 0.94);
+        girlGrp.rotation.y = Math.PI;
+        const sw = Math.sin(t * 7.5) * 0.45;
+        legL.rotation.x = sw; legR.rotation.x = -sw;
+        armL.rotation.x = -sw * 0.8; armR.rotation.x = sw * 0.8;
+      } else {
+        arrivalPhase = "done";
+        document.getElementById("walkStatus").textContent = "Follow-Cam Locked on Trainee • Ready to Explore";
+        goToRoom(0);
+      }
+    }
+
+    dcPackets.forEach(pkt => {
+      const u = (t * pkt.userData.speed + pkt.userData.phase) % 1;
+      pkt.position.lerpVectors(pkt.userData.start, pkt.userData.end, u);
+      pkt.position.y = 0.65 + Math.sin(u * Math.PI) * 1.25;
+    });
+    dcCores.forEach((core, idx) => {
+      core.rotation.y = t * 1.2 + idx;
+      core.rotation.x = Math.sin(t * 0.9 + idx) * 0.25;
+      core.position.y = 5.15 + Math.sin(t * 2.1 + idx) * 0.14;
+    });
+    roomHolos.forEach((holo, idx) => {
+      holo.rotation.y = t * 0.95 + idx * 0.8;
+      holo.rotation.x = Math.cos(t * 0.7 + idx) * 0.3;
+    });
+    securityGuards.forEach(gd => {
+      gd.head.rotation.y = Math.sin(t * gd.scanSpeed + gd.phase) * 0.55;
+      if (isNightMode && gd.patrol && gd.patrol.length > 1) {
+        // Night: patrol & wall guards actively walk their routes; gate guards stay at gate
+        const tgt = gd.patrol[gd.wpIdx];
+        const dx = tgt[0] - gd.grp.position.x;
+        const dz = tgt[1] - gd.grp.position.z;
+        const dist = Math.hypot(dx, dz);
+        if (dist < 0.45) {
+          gd.wpIdx = (gd.wpIdx + 1) % gd.patrol.length;
+        } else {
+          const step = Math.min(dist, gd.speed * dt);
+          gd.grp.position.x += (dx / dist) * step;
+          gd.grp.position.z += (dz / dist) * step;
+          const wantYaw = Math.atan2(dx, dz);
+          let diff = wantYaw - gd.grp.rotation.y;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          gd.grp.rotation.y += diff * Math.min(1, 5.0 * dt);
+        }
+        gd.grp.position.y = Math.abs(Math.sin(t * 6.0 + gd.phase)) * 0.045;
+      } else {
+        // Day (or gate guard at night): return to assigned gate/wall post and stand watch
+        const dx = gd.homeX - gd.grp.position.x;
+        const dz = gd.homeZ - gd.grp.position.z;
+        const dist = Math.hypot(dx, dz);
+        if (dist > 0.25) {
+          const step = Math.min(dist, 2.8 * dt);
+          gd.grp.position.x += (dx / dist) * step;
+          gd.grp.position.z += (dz / dist) * step;
+          const wantYaw = Math.atan2(dx, dz);
+          let diff = wantYaw - gd.grp.rotation.y;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          gd.grp.rotation.y += diff * Math.min(1, 5.0 * dt);
+          gd.grp.position.y = Math.abs(Math.sin(t * 6.0 + gd.phase)) * 0.04;
+        } else {
+          let diff = gd.homeRot - gd.grp.rotation.y;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          gd.grp.rotation.y += diff * Math.min(1, 4.0 * dt);
+          gd.grp.position.y = Math.sin(t * 1.8 + gd.phase) * 0.015;
+        }
+      }
+    });
+    if (!isNightMode) {
+      employeeList.forEach(em => {
+        if (em.pauseTimer > 0) {
+          em.pauseTimer -= dt;
+          em.grp.position.y = Math.sin(t * 2.0 + em.phase) * 0.02;
+          em.grp.rotation.y += Math.sin(t * 0.8 + em.phase) * 0.004;
+          return;
+        }
+        // Compute A* path to next room/data center if path queue is empty
+        if (!em.path || em.path.length === 0) {
+          const tgt = em.route[em.wpIdx];
+          const goalVec = new THREE.Vector3(tgt[0], 0, tgt[1]);
+          em.path = findPathAStar(em.grp.position, goalVec);
+          em.lastPos.copy(em.grp.position);
+          em.stuckTimer = 0;
+        }
+        const wp = em.path[0];
+        const dx = wp.x - em.grp.position.x;
+        const dz = wp.z - em.grp.position.z;
+        const dist = Math.hypot(dx, dz);
+        if (dist < 0.55) {
+          em.path.shift();
+          em.stuckTimer = 0;
+          em.lastPos.copy(em.grp.position);
+          if (em.path.length === 0) {
+            em.wpIdx = (em.wpIdx + 1) % em.route.length;
+            em.pauseTimer = 1.6 + Math.random() * 2.4; // natural pause at room or data center
+          }
+        } else {
+          const step = Math.min(dist, em.speed * dt);
+          em.grp.position.x += (dx / dist) * step;
+          em.grp.position.z += (dz / dist) * step;
+          resolveCollisions(em.grp.position);
+
+          const wantYaw = Math.atan2(dx, dz);
+          let diff = wantYaw - em.grp.rotation.y;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          em.grp.rotation.y += diff * Math.min(1, 5.5 * dt);
+          em.grp.position.y = Math.abs(Math.sin(t * 6.4 + em.phase)) * 0.04;
+
+          // Stuck detector: reroute automatically if blocked
+          if (Math.hypot(em.grp.position.x - em.lastPos.x, em.grp.position.z - em.lastPos.z) > 0.14) {
+            em.lastPos.copy(em.grp.position);
+            em.stuckTimer = 0;
+          } else {
+            em.stuckTimer += dt;
+            if (em.stuckTimer > 0.85) {
+              const tgt = em.route[em.wpIdx];
+              em.path = findPathAStar(em.grp.position, new THREE.Vector3(tgt[0], 0, tgt[1]));
+              em.stuckTimer = 0;
+              em.lastPos.copy(em.grp.position);
+            }
+          }
+        }
+      });
+    }
+    // Smooth steel sliding gate & boom barrier animation
+    const gateTarget = gatesOpen ? 1 : 0;
+    gateAnim += (gateTarget - gateAnim) * Math.min(1, 3.2 * dt);
+    frontGateL.position.x = -3.7 - gateAnim * 7.7; // -3.7 closed -> -11.4 open
+    frontGateR.position.x =  3.7 + gateAnim * 7.7; //  3.7 closed ->  11.4 open
+    if (gateBoomArms.length === 2) {
+      gateBoomArms[0].rotation.z =  gateAnim * 1.15;
+      gateBoomArms[1].rotation.z = -gateAnim * 1.15;
+    }
+    const beaconCol = gatesOpen ? 0x34d399 : 0xf43f5e;
+    gateBeaconMats.forEach(m => m.color.setHex(beaconCol));
+  }
+
+  if (state === "gate") {
+    holoGlobe.rotation.y = t * 0.55;
+    holoWire.rotation.y = -t * 0.35;
+    holoOrbit.rotation.z = t * 0.7;
+    vParticles.rotation.y = t * 0.04;
+    camera.position.x = Math.sin(t * 0.35) * 0.38;
+    camera.position.y = 0.25 + Math.cos(t * 0.28) * 0.14;
+    camera.position.z = 11.2;
+    camera.lookAt(0, 0.15, -1.5);
+  } else if (state === "unlocking") {
+    const p = Math.min((now - t0) / 3000, 1);
+    holoGlobe.rotation.y = t * 1.4;
+    holoWire.rotation.y = -t * 0.9;
+    holoOrbit.rotation.z = t * 1.8;
+    vParticles.rotation.y = t * 0.14;
+    const gs = document.getElementById("gateStat"); if (gs) gs.textContent = p < 0.28 ? "AUTHENTICATING CYBER GATEWAY..." : p < 0.72 ? "OPENING DUAL BLAST DOORS..." : "ENTERING COMMAND CENTER...";
+    const d = ez(Math.max(0, Math.min((p - 0.2) / 0.65, 1)));
+    doorLeft.position.x = -1.95 - d * 3.05;
+    doorRight.position.x = 1.95 + d * 3.05;
+    doorLeft.rotation.y = d * 0.55;
+    doorRight.rotation.y = -d * 0.55;
+    camera.position.z = 11.2 - d * 5.8;
+    camera.lookAt(0, -0.1, -5.2);
+    if (p >= 1) {
+      state = "intro";
+      document.getElementById("gate").style.opacity = "0";
+      setTimeout(() => {
+        document.getElementById("gate").style.display = "none";
+        const intro = document.getElementById("intro"); intro.style.display = "flex";
+        setTimeout(() => intro.classList.add("show"), 30);
+      }, 450);
+    }
+  } else if (state === "play") {
+    let moveX = 0, moveZ = 0;
+    if (keys["w"]) moveZ -= 1;
+    if (keys["s"]) moveZ += 1;
+    if (keys["a"]) moveX -= 1;
+    if (keys["d"]) moveX += 1;
+
+    const manual = (moveX !== 0 || moveZ !== 0);
+    const desiredVel = new THREE.Vector3();
+
+    const autoWalking = (!manual && pathQueue.length > 0);
+    if (manual) {
+      pathQueue.length = 0;
+      if (pendingRoomArrival) {
+        pendingRoomArrival = false;
+        if (currentRoom > 0) startDwellTimer();
+      }
+      const len = Math.hypot(moveX, moveZ);
+      desiredVel.set((moveX / len) * 9.0, 0, (moveZ / len) * 9.0);
+    } else if (autoWalking) {
+      const wp = pathQueue[0];
+      const dx = wp.x - charGrp.position.x;
+      const dz = wp.z - charGrp.position.z;
+      const dist = Math.hypot(dx, dz);
+      if (dist < 0.85) {
+        pathQueue.shift();
+        stuckTimer = 0;
+        lastProgressPos.copy(charGrp.position);
+        if (pathQueue.length === 0 && pendingRoomArrival && currentRoom > 0) {
+          pendingRoomArrival = false;
+          activeGoal = null;
+          document.getElementById("walkStatus").textContent = `Inside ${ROOMS[currentRoom].title} • Staying 60s to inspect results`;
+          startDwellTimer();
+          speakRoom(currentRoom);
+        }
+      } else {
+        const spd = Math.min(10.5, Math.max(4.6, dist * 2.4));
+        desiredVel.set((dx / dist) * spd, 0, (dz / dist) * spd);
+        // Live stuck detector: if moved < 0.15m in 0.7s, automatically reroute with A*
+        if (Math.hypot(charGrp.position.x - lastProgressPos.x, charGrp.position.z - lastProgressPos.z) > 0.18) {
+          lastProgressPos.copy(charGrp.position);
+          stuckTimer = 0;
+        } else {
+          stuckTimer += dt;
+          if (stuckTimer > 0.7 && activeGoal) {
+            stuckTimer = 0;
+            pathQueue.length = 0;
+            pathQueue.push(...findPathAStar(charGrp.position, activeGoal));
+          }
+        }
+      }
+    }
+
+    const accel = manual ? 15 : 11;
+    charVel.x += (desiredVel.x - charVel.x) * Math.min(1, accel * dt);
+    charVel.z += (desiredVel.z - charVel.z) * Math.min(1, accel * dt);
+
+    if (farewellPhase === "idle" && arrivalPhase !== "walk") {
+      const nextPos = charGrp.position.clone();
+      nextPos.x += charVel.x * dt;
+      nextPos.z += charVel.z * dt;
+      resolveCollisions(nextPos);
+      charGrp.position.x = nextPos.x;
+      charGrp.position.z = nextPos.z;
+    }
+
+    const speed = Math.hypot(charVel.x, charVel.z);
+    if (speed > 0.2) {
+      const targetYaw = Math.atan2(charVel.x, charVel.z);
+      let diff = targetYaw - charGrp.rotation.y;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+      charGrp.rotation.y += diff * Math.min(1, 11 * dt);
+
+      const speedNorm = Math.min(1, speed / 8.2);
+      const stride = t * (6.2 + speed * 0.65);
+      const sw = Math.sin(stride) * (0.48 + 0.26 * speedNorm);
+      legL.rotation.x = sw; legR.rotation.x = -sw;
+      armL.rotation.x = -sw * 0.82; armR.rotation.x = sw * 0.82;
+      armL.rotation.z = -0.06; armR.rotation.z = 0.06;
+      cBody.position.y = Math.abs(Math.cos(stride)) * 0.075 * speedNorm;
+      cBody.rotation.x = 0.09 * speedNorm; // realistic forward lean
+      cBody.rotation.y = Math.sin(stride) * 0.06 * speedNorm; // subtle hip/shoulder counter-twist
+      cHeadGrp.rotation.y = -cBody.rotation.y * 0.8;
+
+      let yawDiff = targetYaw - followYaw;
+      while (yawDiff > Math.PI) yawDiff -= Math.PI * 2;
+      while (yawDiff < -Math.PI) yawDiff += Math.PI * 2;
+      followYaw += yawDiff * Math.min(1, 2.4 * dt);
+    } else {
+      // Smooth settle into subtle idle breathing animation
+      const damp = Math.pow(0.08, dt);
+      legL.rotation.x *= damp; legR.rotation.x *= damp;
+      armL.rotation.x *= damp; armR.rotation.x *= damp;
+      armL.rotation.z = -0.05 + Math.sin(t * 2.0) * 0.015;
+      armR.rotation.z =  0.05 - Math.sin(t * 2.0) * 0.015;
+      cBody.rotation.x *= damp;
+      cBody.rotation.y *= damp;
+      cBody.position.y = Math.sin(t * 2.2) * 0.025;
+      cHeadGrp.rotation.y = Math.sin(t * 0.9) * 0.06;
+    }
+
+    if (farewellPhase !== "idle" && farewellPhase !== "done") {
+      farewellTimer += dt;
+      if (farewellPhase === "riyan_speak") {
+        // Gentle nodding / gesture
+        armR.rotation.x = -0.35 + Math.sin(t * 4.5) * 0.14;
+        if (farewellTimer >= 13.0) {
+          farewellPhase = "team_reply";
+          farewellTimer = 0;
+          armR.rotation.x = 0;
+          document.getElementById("fwSpeaker").textContent = "MUHAMMAD MOAZ SHAFIE & SAHRISH BATOOL";
+          document.getElementById("fwText").textContent = "“Thank you, Sir. Allah Hafiz.”";
+          document.getElementById("fwBadge").style.display = "none";
+          document.getElementById("walkStatus").textContent = "Moaz Shafie & Sahrish Batool replying...";
+        }
+      } else if (farewellPhase === "team_reply") {
+        if (farewellTimer >= 7.0) {
+          farewellPhase = "walk_car";
+          farewellTimer = 0;
+          document.getElementById("farewellBox").style.display = "none";
+          document.getElementById("walkStatus").textContent = "Riyan Athar is walking to his car...";
+          showGtaBanner("DEPARTING", "Riyan Athar Leaving the Data Center");
+        }
+      } else if (farewellPhase === "walk_car") {
+        const spd = 4.8 * dt;
+        // Riyan walks alone straight out the gate to the car while Moaz & Sahrish stay behind watching
+        if (charGrp.position.z < 29.5) {
+          charGrp.position.z = Math.min(29.5, charGrp.position.z + spd);
+          charGrp.rotation.y = 0;
+          const sw = Math.sin(t * 7.5) * 0.45;
+          legL.rotation.x = sw; legR.rotation.x = -sw;
+          armL.rotation.x = -sw * 0.8; armR.rotation.x = sw * 0.8;
+          farewellTimer = 0;
+        } else {
+          // Riyan sits inside the car alone
+          charGrp.visible = false;
+          legL.rotation.x = 0; legR.rotation.x = 0; armL.rotation.x = 0; armR.rotation.x = 0;
+          document.getElementById("walkStatus").textContent = "Riyan Athar sits in the car...";
+          if (farewellTimer >= 1.2) {
+            farewellPhase = "drive_away";
+            farewellTimer = 0;
+            document.getElementById("walkStatus").textContent = "Riyan Athar has left the Cyber Training Center...";
+          }
+        }
+      } else if (farewellPhase === "drive_away") {
+        // Drive out onto the boulevard and off into the distance
+        if (heroCar.position.z < 36.0) {
+          heroCar.rotation.y = 0;
+          heroCar.position.z = Math.min(36.0, heroCar.position.z + 7.5 * dt);
+        } else {
+          heroCar.rotation.y = Math.PI / 2;
+          heroCar.position.x += 16.5 * dt;
+        }
+        if (farewellTimer >= 5.2) {
+          farewellPhase = "done";
+          const ov = document.getElementById("goodbyeOverlay");
+          ov.style.display = "flex";
+          setTimeout(() => ov.classList.add("show"), 30);
+          document.getElementById("walkStatus").textContent = "Evaluation Complete • Goodbye!";
+        }
+      }
+    }
+
+    if (farewellPhase === "riyan_speak" || farewellPhase === "team_reply") {
+      const desired = new THREE.Vector3(5.8, 3.8, 22.8);
+      camPosSmooth.lerp(desired, Math.min(1, 3.5 * dt));
+      camera.position.copy(camPosSmooth);
+      curLook.lerp(new THREE.Vector3(0, 1.8, 19.2), Math.min(1, 4.0 * dt));
+      camera.lookAt(curLook);
+    } else if (farewellPhase === "walk_car") {
+      const desired = new THREE.Vector3(8.5, 5.2, charGrp.position.z + 6.5);
+      camPosSmooth.lerp(desired, Math.min(1, 3.2 * dt));
+      camera.position.copy(camPosSmooth);
+      curLook.lerp(new THREE.Vector3(0, 1.6, charGrp.position.z + 1.5), Math.min(1, 4.0 * dt));
+      camera.lookAt(curLook);
+    } else if (farewellPhase === "drive_away" || farewellPhase === "done") {
+      const desired = new THREE.Vector3(Math.min(heroCar.position.x - 10, 14), 10.5, 48);
+      camPosSmooth.lerp(desired, Math.min(1, 2.8 * dt));
+      camera.position.copy(camPosSmooth);
+      curLook.lerp(new THREE.Vector3(heroCar.position.x, 1.4, heroCar.position.z), Math.min(1, 3.5 * dt));
+      camera.lookAt(curLook);
+    } else if (arrivalPhase === "drive") {
+      const desired = new THREE.Vector3(heroCar.position.x - 14, 11.5, heroCar.position.z + 20);
+      camPosSmooth.lerp(desired, Math.min(1, 3.0 * dt));
+      camera.position.copy(camPosSmooth);
+      curLook.lerp(new THREE.Vector3(heroCar.position.x, 1.5, heroCar.position.z - 2), Math.min(1, 4.0 * dt));
+      camera.lookAt(curLook);
+    } else if (arrivalPhase === "walk") {
+      const desired = new THREE.Vector3(0, 6.2, charGrp.position.z + 11.5);
+      camPosSmooth.lerp(desired, Math.min(1, 3.8 * dt));
+      camera.position.copy(camPosSmooth);
+      curLook.lerp(new THREE.Vector3(0, 1.8, charGrp.position.z - 2), Math.min(1, 4.8 * dt));
+      camera.lookAt(curLook);
+    } else if (cityViewActive) {
+      const desired = new THREE.Vector3(0, 26, 98);
+      camPosSmooth.lerp(desired, Math.min(1, 3.0 * dt));
+      camera.position.copy(camPosSmooth);
+      curLook.lerp(new THREE.Vector3(0, 3.0, -2.0), Math.min(1, 3.5 * dt));
+      camera.lookAt(curLook);
+    } else if (cityDroneActive) {
+      droneAngle += dt * 0.10;
+      const rCity = 138 + Math.sin(t * 0.22) * 18;
+      const desired = new THREE.Vector3(
+        Math.sin(droneAngle) * rCity,
+        58 + Math.sin(t * 0.35) * 12,
+        Math.cos(droneAngle) * rCity
+      );
+      camPosSmooth.lerp(desired, Math.min(1, 2.4 * dt));
+      camera.position.copy(camPosSmooth);
+      curLook.lerp(new THREE.Vector3(Math.sin(droneAngle * 0.5) * 14, 6.0, -6.0), Math.min(1, 3.0 * dt));
+      camera.lookAt(curLook);
+    } else if (droneActive) {
+      droneAngle += dt * 0.16;
+      const droneRadius = 56;
+      const desiredDronePos = new THREE.Vector3(
+        Math.sin(droneAngle) * droneRadius,
+        36 + Math.sin(t * 0.6) * 2.5,
+        Math.cos(droneAngle) * droneRadius - 4
+      );
+      camPosSmooth.lerp(desiredDronePos, Math.min(1, 3.5 * dt));
+      camera.position.copy(camPosSmooth);
+      curLook.lerp(new THREE.Vector3(0, 2.0, -4.0), Math.min(1, 4.0 * dt));
+      camera.lookAt(curLook);
+    } else {
+      followDist += (targetFollowDist - followDist) * Math.min(1, 7.5 * dt);
+
+      const backX = Math.sin(followYaw) * followDist;
+      const backZ = Math.cos(followYaw) * followDist;
+      const desiredCamPos = new THREE.Vector3(
+        charGrp.position.x - backX,
+        2.4 + followDist * 0.34,
+        charGrp.position.z - backZ
+      );
+      camPosSmooth.lerp(desiredCamPos, Math.min(1, 8.5 * dt));
+      camera.position.copy(camPosSmooth);
+
+      const desiredLook = new THREE.Vector3(
+        charGrp.position.x + Math.sin(followYaw) * 2.5,
+        2.0,
+        charGrp.position.z + Math.cos(followYaw) * 2.5
+      );
+      curLook.lerp(desiredLook, Math.min(1, 10 * dt));
+      camera.lookAt(curLook);
+    }
+  }
+  renderer.render(scene, camera);
+  } catch (err) { console.error(err); }
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
